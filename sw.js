@@ -1,7 +1,7 @@
 /* DPD Wellness service worker — bump CACHE_VERSION after any change */
-const CACHE_VERSION = "dpdw-v2";
+const CACHE_VERSION = "dpdw-v3";
 const ASSETS = [
-  "./", "./index.html", "./styles.css", "./config.js", "./data.js", "./app.js", "./manifest.json",
+  "./", "./index.html", "./styles.css", "./config.js", "./data.js", "./pillars.js", "./app.js", "./manifest.json",
   "./icons/favicon.png", "./icons/icon-maskable-512.png",
   "./icons/logo-silver.webp", "./icons/logo-navy.webp", "./icons/logo-white.webp", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"
 ];

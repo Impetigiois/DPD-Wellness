@@ -7,15 +7,21 @@ A mobile-first Progressive Web App for law-enforcement wellness. It is plain HTM
 ## Tabs
 | Tab | What it does |
 |---|---|
+| Home (default) | Greeting, **Pillar of the Day** (rotates through the 11 pillars, with a new message and optional video each day), "Need help now?", this week's activity ring, quick links, and all 11 pillars |
 | Support (default) | Tap-to-call/text cards for crisis lines (988, Copline, Colorado Crisis Services), the Peer Support Team, Nicoletti-Flater and Code-4 Counseling, and **UnitedHealthcare and Kaiser behavioral health lines**. Also an accordion of guides for spouses and families. |
-| Points | Wellness activity form with a local log (stats, CSV export) and a `mailto:` submission |
+| Points | **My Week**: one-tap activity tracker (pick a type, tap minutes), weekly goal ring and streak, "Send my week for credit". **Import from your watch** (.gpx/.tcx from Garmin, Strava, etc.). Detailed form for checkups/labs/races, local log, CSV export |
 | Train | Workout plan generator (5 goals × 2–5 days × 3 equipment types) and a shift-work nutrition generator (calories, macros, and a meal timeline per shift) |
 | Community | Monthly event cards with "Add to Calendar" `.ics` downloads |
 | Retire | Countdown, a 32-item readiness checklist by timeline, a monthly event calendar, connections and retiree mentors, and tips on finances, health, identity, family, second career and LEOSA |
 | Toolkit | Animated box-breathing timer and tactical cards (driveway transition, graveyard sleep, role vs. identity) |
 
-## Customize: edit `config.js` only
+## Customize
+- `pillars.js`: the 11 pillars, their daily messages, and optional `videos` (YouTube/Vimeo links play in the app).
+
+Everything else is in `config.js`:
 - `wellnessEmail`: where Points submissions go
+- `weeklyGoalMinutes` / `weeklyGoalDays`: default weekly goal (officers can change their own)
+- `quickLinks`: Home tab links (replace the Axon link with your agency's Evidence.com address)
 - `peerSupport`, `retireeMentors`, `retirementConnections`: **these are placeholders (555 numbers). Replace them.**
 - `counseling`, `healthPlans`, `crisisLines`: verified December 2026. Re-check every year.
 - `communityEvents`, `retirementEvents`: recurring rules (for example, "3rd Saturday") keep the calendar current with no upkeep. One-time events can use `date: "YYYY-MM-DD"`.

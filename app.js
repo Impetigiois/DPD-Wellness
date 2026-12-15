@@ -60,7 +60,7 @@
     if (tabs.some((t) => t.dataset.tab === h)) showTab(h);
   });
   const initial = location.hash.slice(1);
-  showTab(tabs.some((t) => t.dataset.tab === initial) ? initial : "support");
+  showTab(tabs.some((t) => t.dataset.tab === initial) ? initial : "home");
 
   function subTabs(attr, prefix) {
     const btns = $$(`[data-${attr}]`);
@@ -152,6 +152,7 @@
       <div class="stat"><b>${log.filter((e) => e.date.startsWith(m)).length}</b><span>This month</span></div>
       <div class="stat"><b>${log.filter((e) => e.date.startsWith(y)).length}</b><span>This year</span></div>
       <div class="stat"><b>${log.length}</b><span>All time</span></div>`;
+    document.dispatchEvent(new Event("log-changed"));
   }
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
@@ -185,6 +186,232 @@
     const csv = ["Date,Officer,Badge,Category,Details,Notes", ...log.map((e) => [e.date, e.name, e.badge, e.category, e.details, e.notes].map(q).join(","))].join("\r\n");
     download(`wellness-log-${today()}.csv`, csv, "text/csv");
   });
+  /* ---------------- Shared date helpers ---------------- */
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const mondayOf = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay() + 6) % 7)); };
+  const minutesOf = (e) => Number.isFinite(e.minutes) ? e.minutes : (+((e.details || "").match(/(\d+)\s*min/i) || [])[1] || 0);
+  const SHORT_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+  function ringSVG(pct, size, stroke) {
+    const r = (size - stroke) / 2, c = 2 * Math.PI * r, p = Math.max(0, Math.min(1, pct));
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e3ebf8" stroke-width="${stroke}"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#rg${size})" stroke-width="${stroke}" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+      <defs><linearGradient id="rg${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+      <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="${size / 4.4}" font-weight="800" fill="#132a6b">${Math.round(p * 100)}%</text>
+    </svg>`;
+  }
+
+  /* ---------------- My Week (one-tap tracker) ---------------- */
+  const TYPES = [
+    { id: "strength", label: "Strength", icon: "💪", cat: "Standard Workout" },
+    { id: "cardio", label: "Run / Cardio", icon: "🏃", cat: "Run/Cardio" },
+    { id: "walk", label: "Walk", icon: "🚶", cat: "Run/Cardio" },
+    { id: "mind", label: "Mind / Recovery", icon: "🧘", cat: "Mental Health Check-In" },
+    { id: "sport", label: "Sport / Other", icon: "⚡", cat: "Other" }
+  ];
+  const MINS = [15, 30, 45, 60, 90];
+  const typeIcon = (e) => (TYPES.find((t) => t.id === e.type) || (e.source === "import" ? { icon: "⌚" } : { icon: "📝" })).icon;
+  let weekOffset = 0;
+  let selDay = iso(new Date());
+  let selType = store.get("qtype", "strength");
+  const goals = () => ({ minutes: C.weeklyGoalMinutes || 150, days: C.weeklyGoalDays || 4, ...store.get("goals", {}) });
+
+  function weekData(offset) {
+    const start = addDays(mondayOf(new Date()), offset * 7);
+    const days = [...Array(7)].map((_, i) => iso(addDays(start, i)));
+    const log = store.get("log", []).filter((e) => days.includes(e.date));
+    const perDay = days.map((d) => log.filter((e) => e.date === d).reduce((s, e) => s + minutesOf(e), 0));
+    return { start, days, log, perDay, total: perDay.reduce((s, m) => s + m, 0), active: perDay.filter((m) => m > 0).length };
+  }
+  function streak() {
+    const g = goals().minutes; let n = 0;
+    if (weekData(0).total >= g) n++;
+    for (let o = -1; o > -104; o--) { if (weekData(o).total >= g) n++; else break; }
+    return n;
+  }
+  function renderWeek() {
+    const w = weekData(weekOffset), g = goals(), todayISO = iso(new Date());
+    if (!w.days.includes(selDay)) selDay = weekOffset === 0 ? todayISO : w.days[0];
+    const fmt = (d, o) => d.toLocaleDateString(undefined, o);
+    $("#week-label").textContent = weekOffset === 0 ? "This week" : weekOffset === -1 ? "Last week" : `Week of ${fmt(w.start, { month: "short", day: "numeric" })}`;
+    $("#week-range").textContent = `${fmt(w.start, { month: "short", day: "numeric" })} – ${fmt(addDays(w.start, 6), { month: "short", day: "numeric", year: "numeric" })}`;
+    $("#week-next").disabled = weekOffset >= 0;
+    $("#week-ring").innerHTML = ringSVG(w.total / g.minutes, 92, 10);
+    $("#week-mins").textContent = w.total;
+    $("#week-goal").textContent = g.minutes;
+    $("#week-days-count").textContent = w.active;
+    $("#week-days-goal").textContent = g.days;
+    const s = streak();
+    $("#week-streak").textContent = s > 1 ? `🔥 ${s}-week streak` : w.total >= g.minutes ? "🎯 Goal met. Nice work." : "";
+    $("#week-days").innerHTML = w.days.map((d, i) => {
+      const future = d > todayISO;
+      return `<button type="button" class="wd${w.perDay[i] ? " done" : ""}${d === selDay ? " sel" : ""}${d === todayISO ? " today" : ""}" data-day="${d}" ${future ? "disabled" : ""}
+        aria-pressed="${d === selDay}" aria-label="${parseISO(d).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}: ${w.perDay[i]} minutes">
+        <span class="wd-name">${SHORT_DAYS[i]}</span><span class="wd-dot">${w.perDay[i] ? "✓" : parseISO(d).getDate()}</span><span class="wd-min">${w.perDay[i] ? w.perDay[i] + "m" : "&nbsp;"}</span></button>`;
+    }).join("");
+    $("#quick-day").textContent = selDay === todayISO ? "today" : parseISO(selDay).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+    $("#quick-types").innerHTML = TYPES.map((t) => `<button type="button" role="radio" aria-checked="${t.id === selType}" class="chip-btn${t.id === selType ? " on" : ""}" data-type="${t.id}"><span aria-hidden="true">${t.icon}</span> ${t.label}</button>`).join("");
+    $("#quick-mins").innerHTML = MINS.map((m) => `<button type="button" class="min-btn" data-min="${m}">+${m}<small>min</small></button>`).join("");
+    const entries = w.log.filter((e) => e.date === selDay);
+    $("#day-entries").innerHTML = entries.length ? entries.map((e) => `
+      <li><span class="de-icon" aria-hidden="true">${typeIcon(e)}</span><span class="de-text"><strong>${esc(e.details || e.category)}</strong>${e.source === "import" ? `<small>${esc(e.notes)}</small>` : ""}</span>
+      <button type="button" class="icon-btn" data-wdel="${esc(e.id)}" aria-label="Remove ${esc(e.details || e.category)}">✕</button></li>`).join("")
+      : `<li class="de-empty muted small">Nothing logged ${selDay === todayISO ? "today" : "this day"} yet.</li>`;
+    renderHomeWeek();
+  }
+  function renderHomeWeek() {
+    const w = weekData(0), g = goals(), todayISO = iso(new Date());
+    $("#home-ring").innerHTML = ringSVG(w.total / g.minutes, 64, 8);
+    $("#home-week-mins").textContent = `${w.total} of ${g.minutes} active minutes`;
+    $("#home-week-days").textContent = `${w.active} of ${g.days} active days · tap to log`;
+    $("#home-week-dots").innerHTML = w.days.map((d, i) => `<i class="${w.perDay[i] ? "on" : ""}${d === todayISO ? " today" : ""}">${SHORT_DAYS[i][0]}</i>`).join("");
+  }
+  $("#week-days").addEventListener("click", (e) => { const b = e.target.closest("[data-day]"); if (b) { selDay = b.dataset.day; renderWeek(); } });
+  $("#quick-types").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (b) { selType = b.dataset.type; store.set("qtype", selType); renderWeek(); } });
+  $("#quick-mins").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-min]"); if (!b) return;
+    const m = +b.dataset.min, t = TYPES.find((x) => x.id === selType), p = store.get("profile", {});
+    store.set("log", [...store.get("log", []), { id: Date.now().toString(36), name: p.name || "", badge: p.badge || "", date: selDay, category: t.cat, details: `${m} min · ${t.label}`, notes: "Quick log", minutes: m, type: t.id, source: "quick" }]);
+    renderLog();
+    toast(`✓ ${m} min ${t.label} · ${selDay === iso(new Date()) ? "today" : parseISO(selDay).toLocaleDateString(undefined, { weekday: "short" })}`);
+  });
+  $("#day-entries").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-wdel]"); if (!b) return;
+    store.set("log", store.get("log", []).filter((x) => x.id !== b.dataset.wdel)); renderLog(); toast("Removed");
+  });
+  $("#week-prev").addEventListener("click", () => { weekOffset--; renderWeek(); });
+  $("#week-next").addEventListener("click", () => { if (weekOffset < 0) { weekOffset++; renderWeek(); } });
+  $("#week-goal").addEventListener("click", () => {
+    const v = prompt("Weekly goal in active minutes (150 is the CDC recommendation):", goals().minutes);
+    if (v === null) return; const n = Math.round(+v);
+    if (!(n >= 30 && n <= 2000)) return toast("Enter a number between 30 and 2000");
+    store.set("goals", { ...store.get("goals", {}), minutes: n }); renderWeek();
+  });
+  $("#week-send").addEventListener("click", () => {
+    const p = store.get("profile", {});
+    if (!p.name) { const v = prompt("Your name (saved on this device for next time):"); if (!v) return; p.name = v.trim(); }
+    if (!p.badge) { const v = prompt("Your serial / badge #:"); if (!v) return; p.badge = v.trim(); }
+    store.set("profile", p);
+    if (form.name && !form.name.value) form.name.value = p.name;
+    if (form.badge && !form.badge.value) form.badge.value = p.badge;
+    const w = weekData(weekOffset), g = goals();
+    if (!w.total && !w.log.length) return toast("Nothing logged this week yet");
+    const range = `${w.start.toLocaleDateString()} – ${addDays(w.start, 6).toLocaleDateString()}`;
+    const lines = w.days.map((d, i) => {
+      const es = w.log.filter((e) => e.date === d);
+      return `${SHORT_DAYS[i]} ${parseISO(d).toLocaleDateString(undefined, { month: "numeric", day: "numeric" })}: ${es.length ? es.map((e) => (e.details || e.category) + (e.source === "import" ? " [from watch file]" : "")).join("; ") : "—"}`;
+    });
+    const subject = `Weekly Wellness Activity — ${p.name} (#${p.badge}) — ${range}`;
+    const body = ["WEEKLY WELLNESS ACTIVITY", "========================", `Officer Name:   ${p.name}`, `Serial/Badge #: ${p.badge}`, `Week:           ${range}`,
+      `Total:          ${w.total} active minutes · ${w.active} active days (goal ${g.minutes} min)`, "", ...lines, "", `Submitted via ${C.agencyName} app on ${new Date().toLocaleString()}`].join("\n");
+    window.location.href = `mailto:${C.wellnessEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+  document.addEventListener("log-changed", renderWeek);
+
+  /* ---------------- Import workouts from watch files (GPX / TCX) ---------------- */
+  const kids = (el, name) => [...(el ? el.children : [])].filter((c) => c.localName === name);
+  const all = (el, name) => [...el.getElementsByTagNameNS("*", name)];
+  function haversine(a, b) {
+    const R = 6371000, toR = (x) => (x * Math.PI) / 180;
+    const dLat = toR(b[0] - a[0]), dLon = toR(b[1] - a[1]);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a[0])) * Math.cos(toR(b[0])) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function parseWorkout(text, filename) {
+    const doc = new DOMParser().parseFromString(text, "application/xml");
+    if (doc.getElementsByTagName("parsererror").length) throw new Error("not a valid workout file");
+    const root = doc.documentElement, out = [];
+    if (root.localName === "TrainingCenterDatabase") {
+      all(root, "Activity").forEach((act) => {
+        const laps = kids(act, "Lap");
+        const start = new Date((kids(act, "Id")[0] || {}).textContent || (laps[0] && laps[0].getAttribute("StartTime")));
+        const secs = laps.reduce((s, l) => s + (+((kids(l, "TotalTimeSeconds")[0] || {}).textContent) || 0), 0);
+        const meters = laps.reduce((s, l) => s + (+((kids(l, "DistanceMeters")[0] || {}).textContent) || 0), 0);
+        const device = ((all(act, "Creator")[0] && all(all(act, "Creator")[0], "Name")[0]) || {}).textContent;
+        out.push({ start, secs, meters, sport: act.getAttribute("Sport") || "Workout", device: device || "TCX" });
+      });
+    } else if (root.localName === "gpx") {
+      all(root, "trk").forEach((trk) => {
+        const pts = all(trk, "trkpt").map((p) => ({ lat: +p.getAttribute("lat"), lon: +p.getAttribute("lon"), t: (all(p, "time")[0] || {}).textContent }));
+        const times = pts.map((p) => p.t).filter(Boolean).map((t) => new Date(t));
+        if (!times.length) return;
+        let meters = 0; for (let i = 1; i < pts.length; i++) meters += haversine([pts[i - 1].lat, pts[i - 1].lon], [pts[i].lat, pts[i].lon]);
+        const type = (kids(trk, "type")[0] || kids(trk, "name")[0] || {}).textContent || "Workout";
+        out.push({ start: times[0], secs: (times[times.length - 1] - times[0]) / 1000, meters, sport: type, device: root.getAttribute("creator") || "GPX" });
+      });
+    } else throw new Error("unsupported file type");
+    if (!out.length) throw new Error("no workouts found");
+    return out.filter((w) => !isNaN(w.start) && w.secs > 0).map((w) => {
+      const min = Math.max(1, Math.round(w.secs / 60)), mi = w.meters / 1609.344;
+      const sport = String(w.sport).trim().replace(/_/g, " ").toLowerCase();
+      const cardio = /run|bik|cycl|ride|walk|hik|swim|row|cardio|elliptical/.test(sport);
+      const label = /^(other|generic|workout)?$/.test(sport) ? "Workout" : sport.replace(/\b\w/g, (c) => c.toUpperCase());
+      return { key: `${w.start.getTime()}-${Math.round(w.secs)}`, date: iso(w.start), minutes: min, category: cardio ? "Run/Cardio" : "Standard Workout",
+        details: `${min} min${mi >= 0.05 ? ` · ${mi.toFixed(2)} mi` : ""} · ${label}`, notes: `Imported from ${w.device} · ${filename}` };
+    });
+  }
+  $("#import-file").addEventListener("change", async (ev) => {
+    const files = [...ev.target.files]; const res = $("#import-result"); const p = store.get("profile", {});
+    let added = 0, dup = 0; const msgs = [];
+    for (const f of files) {
+      try {
+        const items = parseWorkout(await f.text(), f.name);
+        const log = store.get("log", []); const keys = new Set(log.map((e) => e.importKey));
+        items.forEach((it, i) => {
+          if (keys.has(it.key)) { dup++; return; }
+          log.push({ id: Date.now().toString(36) + i + added, name: p.name || "", badge: p.badge || "", date: it.date, category: it.category, details: it.details, notes: it.notes, minutes: it.minutes, source: "import", importKey: it.key });
+          added++; msgs.push(`✓ ${parseISO(it.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}: ${it.details}`);
+        });
+        store.set("log", log);
+      } catch (err) { msgs.push(`✕ ${f.name}: ${err.message}`); }
+    }
+    ev.target.value = "";
+    res.innerHTML = msgs.map(esc).join("<br>") + (dup ? `<br>${dup} already imported. Skipped.` : "");
+    if (added) { renderLog(); toast(`Imported ${added} workout${added > 1 ? "s" : ""}`); }
+  });
+
+  /* ---------------- Home: greeting, Pillar of the Day, quick links ---------------- */
+  (function home() {
+    const now = new Date(), h = now.getHours(), p = store.get("profile", {});
+    $("#home-date").textContent = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    const first = (p.name || "").trim().split(/\s+/)[0];
+    $("#home-greeting").textContent = `${h < 5 ? "Stay safe tonight" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Stay safe tonight"}${first ? ", " + first : ""}.`;
+
+    const P = window.PILLARS || [];
+    if (!P.length) { $("#pillar-today").hidden = true; return; }
+    const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    const idx = dayNum % P.length, round = Math.floor(dayNum / P.length);
+    const pl = P[idx], msg = pl.messages.length ? pl.messages[round % pl.messages.length] : pl.blurb;
+    $("#pt-icon").textContent = pl.icon; $("#pt-num").textContent = idx + 1; $("#pt-name").textContent = pl.name;
+    $("#pt-blurb").textContent = pl.blurb; $("#pt-msg").textContent = msg;
+    $("#pt-next").textContent = P[(idx + 1) % P.length].name;
+    const vid = (pl.videos || []).length ? pl.videos[round % pl.videos.length] : null;
+    if (vid) {
+      const yt = vid.url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/), vm = vid.url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1` : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1` : null;
+      $("#pt-video").innerHTML = `<button type="button" class="pt-video-btn" ${embed ? "" : `data-href="${esc(vid.url)}"`}><span class="play" aria-hidden="true">▶</span><span><strong>Today's video</strong><small>${esc(vid.title || "Watch")}</small></span></button>`;
+      $("#pt-video button").addEventListener("click", (e) => {
+        if (!embed) return window.open(vid.url, "_blank", "noopener");
+        $("#pt-video").innerHTML = `<div class="video-wrap"><iframe src="${esc(embed)}" title="${esc(vid.title || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+      });
+    }
+    if (navigator.share) {
+      const sb = $("#pt-share"); sb.hidden = false;
+      sb.addEventListener("click", () => navigator.share({ title: `${pl.name}: ${C.agencyName}`, text: `${pl.name}: ${msg}` }).catch(() => {}));
+    }
+    $("#pillar-grid").innerHTML = P.map((x, i) => `
+      <details class="pillar${i === idx ? " is-today" : ""}" ${i === idx ? "open" : ""}>
+        <summary><span class="pl-icon" aria-hidden="true">${x.icon}</span><span class="pl-name">${esc(x.name)}</span>${i === idx ? `<span class="pl-today">Today</span>` : ""}</summary>
+        <div class="pl-body"><p>${esc(x.blurb)}</p><ul>${x.messages.slice(0, 3).map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>
+      </details>`).join("");
+    $("#quick-links").innerHTML = (C.quickLinks || []).map((l) => `
+      <a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="tile-icon" aria-hidden="true">${esc(l.icon || "🔗")}</span><span><strong>${esc(l.name)}</strong><small>${esc(l.detail || "")}</small></span><span class="tile-go" aria-hidden="true">↗</span></a>`).join("");
+  })();
+
   renderLog();
 
   function download(name, text, type) {

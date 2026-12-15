@@ -40,19 +40,70 @@
 
   <nav class="tabbar" aria-label="Main sections">
     <div role="tablist" class="tabbar-inner">
-      <button role="tab" id="tab-support" aria-controls="panel-support" aria-selected="true" data-tab="support"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 15.5s-3.2-1.9-3.2-4.1a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.2-3.2 4.1-3.2 4.1z"/></svg></span><span class="tl">Support</span></button>
+      <button role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 17s-2.6-1.6-2.6-3.4a1.5 1.5 0 0 1 2.6-.9 1.5 1.5 0 0 1 2.6.9c0 1.8-2.6 3.4-2.6 3.4z"/></svg></span><span class="tl">Home</span></button>
+      <button role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1" data-tab="support"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 15.5s-3.2-1.9-3.2-4.1a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.2-3.2 4.1-3.2 4.1z"/></svg></span><span class="tl">Support</span></button>
       <button role="tab" id="tab-points" aria-controls="panel-points" aria-selected="false" tabindex="-1" data-tab="points"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/><path d="m12 6.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></svg></span><span class="tl">Points</span></button>
       <button role="tab" id="tab-train" aria-controls="panel-train" aria-selected="false" tabindex="-1" data-tab="train"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="tl">Train</span></button>
-      <button role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1" data-tab="community"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg></span><span class="tl">Community</span></button>
+      <button role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1" data-tab="community"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg></span><span class="tl">Events</span></button>
       <button role="tab" id="tab-retire" aria-controls="panel-retire" aria-selected="false" tabindex="-1" data-tab="retire"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5.5 18a6.5 6.5 0 0 1 13 0"/><path d="M12 4v3M4.2 9.2l2.1 2.1M19.8 9.2l-2.1 2.1M3 21h18"/></svg></span><span class="tl">Retire</span></button>
       <button role="tab" id="tab-toolkit" aria-controls="panel-toolkit" aria-selected="false" tabindex="-1" data-tab="toolkit"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span class="tl">Toolkit</span></button>
     </div>
   </nav>
 
   <main id="main" tabindex="-1">
+    <!-- ============================ HOME ============================ -->
+    <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" class="panel">
+      <div class="hero hero-home">
+        <img class="hero-logo hero-logo-silver" src="icons/logo-silver.webp" alt="DPD Wellness emblem: police badge with a blue heart, crossed by dumbbells">
+        <div class="hero-text">
+          <p class="eyebrow" id="home-date"></p>
+          <h2 class="hero-title" id="home-greeting">Welcome back.</h2>
+          <p class="hero-sub">Breathe. Move. Connect. Recover.</p>
+        </div>
+      </div>
+
+      <article class="card pillar-today" id="pillar-today" aria-labelledby="pt-name">
+        <div class="pt-head">
+          <span class="pt-icon" id="pt-icon" aria-hidden="true"></span>
+          <div>
+            <p class="pt-kicker">Pillar of the Day · <span id="pt-num"></span> of 11</p>
+            <h2 class="pt-name" id="pt-name"></h2>
+          </div>
+        </div>
+        <p class="pt-blurb" id="pt-blurb"></p>
+        <blockquote class="pt-quote"><p id="pt-msg"></p></blockquote>
+        <div id="pt-video"></div>
+        <div class="pt-foot">
+          <span class="muted small">Tomorrow: <strong id="pt-next"></strong></span>
+          <button type="button" class="btn small" id="pt-share" hidden>Share</button>
+        </div>
+      </article>
+
+      <h2 class="section-title">Need help now?</h2>
+      <div class="helpnow">
+        <a class="hn hn-crisis" href="tel:988"><strong>988</strong><span>Call or text · 24/7</span></a>
+        <a class="hn" href="tel:+18002675463"><strong>Copline</strong><span>1-800-267-5463</span></a>
+        <button type="button" class="hn" data-goto="support"><strong>Peer support</strong><span>Talk to a peer</span></button>
+      </div>
+
+      <h2 class="section-title">This week</h2>
+      <button type="button" class="card week-mini" data-goto="points" aria-label="Open my weekly activity tracker">
+        <span class="ring-wrap" id="home-ring"></span>
+        <span class="wm-text"><strong id="home-week-mins"></strong><span class="muted small" id="home-week-days"></span></span>
+        <span class="wm-dots" id="home-week-dots" aria-hidden="true"></span>
+        <span class="wm-go" aria-hidden="true">›</span>
+      </button>
+
+      <h2 class="section-title">Quick links</h2>
+      <div class="tiles" id="quick-links"></div>
+
+      <h2 class="section-title">The 11 pillars of wellness</h2>
+      <p class="muted">Tap any pillar to read more. Today's pillar is highlighted.</p>
+      <div class="pillars" id="pillar-grid"></div>
+    </section>
 
     <!-- ============================ SUPPORT ============================ -->
-    <section id="panel-support" role="tabpanel" aria-labelledby="tab-support" class="panel">
+    <section id="panel-support" role="tabpanel" aria-labelledby="tab-support" class="panel" hidden>
       <div class="hero hero-support">
         <div class="hero-text">
           <p class="eyebrow">Confidential · 24/7</p>
@@ -147,8 +198,50 @@
         </div>
         <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
       </div>
-      <h2 class="section-title">Log a Wellness Activity</h2>
-      <p class="muted">Earn department wellness credit. Your log is stored only on this device.</p>
+      <h2 class="section-title">My Week</h2>
+      <div class="card week" id="week-card">
+        <div class="week-head">
+          <button type="button" class="btn small icon-only" id="week-prev" aria-label="Previous week">‹</button>
+          <div class="week-title"><h3 id="week-label">This week</h3><p class="muted small" id="week-range"></p></div>
+          <button type="button" class="btn small icon-only" id="week-next" aria-label="Next week">›</button>
+        </div>
+        <div class="week-summary">
+          <span class="ring-wrap big" id="week-ring"></span>
+          <div class="week-nums">
+            <p><strong id="week-mins">0</strong> <span class="muted">of <button type="button" class="linklike" id="week-goal" aria-label="Change weekly minutes goal"></button> min</span></p>
+            <p><strong id="week-days-count">0</strong> <span class="muted">of <span id="week-days-goal"></span> active days</span></p>
+            <p class="streak" id="week-streak"></p>
+          </div>
+        </div>
+        <div class="week-days" id="week-days" role="group" aria-label="Pick a day"></div>
+        <div class="quick">
+          <p class="quick-label">Log for <strong id="quick-day"></strong> — pick an activity, then tap the minutes:</p>
+          <div class="chips" id="quick-types" role="radiogroup" aria-label="Activity type"></div>
+          <div class="chips mins" id="quick-mins" aria-label="Minutes — tap to log"></div>
+          <ul class="day-entries" id="day-entries"></ul>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="week-send">✉ Send my week for credit</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Import from your watch</h2>
+      <div class="card import">
+        <div class="watch-row" aria-hidden="true"><span>⌚ Apple Watch</span><span>Garmin</span><span>Fitbit</span><span>WHOOP</span><span>Strava</span></div>
+        <p>Add a workout file exported from your watch app, and it lands in your week with its real time, date and distance.</p>
+        <label class="btn primary file-btn">📎 Choose workout file (.gpx / .tcx)<input type="file" id="import-file" accept=".gpx,.tcx,application/gpx+xml,application/vnd.garmin.tcx+xml,application/xml,text/xml" multiple></label>
+        <p class="muted small" id="import-result" role="status"></p>
+        <div class="accordion compact">
+          <details><summary>Garmin</summary><div class="acc-body">On <strong>connect.garmin.com</strong>, open the activity → ⚙ gear icon → <strong>Export to TCX</strong> (or GPX). Then choose the file above.</div></details>
+          <details><summary>Apple Watch</summary><div class="acc-body">Apple doesn't let websites read Apple Health. Easiest route: connect Apple Health to the free <strong>Strava</strong> app so your Watch workouts upload automatically, then export the GPX (see Strava). Automatic sync comes with the iPhone app version (see note below).</div></details>
+          <details><summary>Fitbit &amp; WHOOP</summary><div class="acc-body">Turn on the Strava connection in the Fitbit or WHOOP app so workouts copy to Strava, then export the GPX from Strava. Or log the minutes in one tap with "My Week" above.</div></details>
+          <details><summary>Strava (works with every watch)</summary><div class="acc-body">On <strong>strava.com</strong>, open the activity → <strong>⋯</strong> menu → <strong>Export GPX</strong>. Then choose the file above.</div></details>
+        </div>
+        <p class="muted small">Automatic syncing with Apple Watch, Garmin and WHOOP (through Apple Health) and Fitbit (through Android Health Connect) needs the phone-app version of DPD Wellness. Websites can't read health data, so it's planned for the iOS/Android build.</p>
+      </div>
+
+      <h2 class="section-title">Log details for department credit</h2>
+      <p class="muted">For checkups, lab work, races or anything that needs details. Your log is stored only on this device.</p>
       <form id="points-form" class="card form" novalidate>
         <div class="row">
           <label>Officer Name<input name="name" required autocomplete="name"></label>
@@ -450,6 +543,7 @@
 
   <script src="config.js"></script>
   <script src="data.js"></script>
+  <script src="pillars.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

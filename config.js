@@ -12,6 +12,19 @@ window.APP_CONFIG = {
   // Destination for "Send to Wellness Email" on the Wellness Points tab
   wellnessEmail: "wellness@agencydomain.org",
 
+  // Weekly activity tracker defaults (each officer can change their own goal)
+  // 150 min/week of moderate activity is the CDC adult guideline.
+  weeklyGoalMinutes: 150,
+  weeklyGoalDays: 4,
+
+  // Home tab "Quick links" (internal sites open in the browser; city login applies)
+  quickLinks: [
+    { name: "TeleStaff", detail: "Schedules & shift info", url: "https://dpdtelestaff.denvergov.org/login", icon: "📅" },
+    { name: "Axon", detail: "Evidence search", url: "https://evidence.usa.axon.com/axon/evidence-search", icon: "📷" },
+    { name: "Wellness site", detail: "DPDWeb resources", url: "https://denvercity.sharepoint.com/sites/dpd/Pages/Wellness.aspx", icon: "💙" },
+    { name: "Peer support site", detail: "Brochure & roster", url: "https://denvercity.sharepoint.com/sites/dpd/SitePages/Peer%20Support.aspx", icon: "🤝" }
+  ],
+
   // ---------------------------------------------------------------
   // Peer Support Team (placeholders — replace with real advisors)
   // phone/sms: digits only, include country code for best results
