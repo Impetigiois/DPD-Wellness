@@ -2,8 +2,8 @@
    Network-first for everything on this site, so an update on GitHub Pages
    shows up on the next open. The cache is only a fallback for offline use.
    Bump CACHE_VERSION (and ?v= in index.html) after any change. */
-const CACHE_VERSION = "dpdw-v5";
-const V = "?v=5";
+const CACHE_VERSION = "dpdw-v6";
+const V = "?v=6";
 const ASSETS = [
   "./", "./index.html", "./manifest.json",
   "./styles.css" + V, "./config.js" + V, "./data.js" + V, "./pillars.js" + V, "./app.js" + V,

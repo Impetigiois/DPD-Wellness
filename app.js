@@ -730,7 +730,7 @@
   $("#community-list").innerHTML = community.length ? community.map(eventCard).join("") : `<p class="muted">No upcoming events.</p>`;
 
   /* ---------------- Retirement: shared helpers ---------------- */
-  const R = C.retirementProgram || { courses: [], navigation: {} };
+  const R = C.retirementProgram || { navigation: {} };
   const sepDate = () => { const r = store.get("retire", {}); if (!r.date) return null; const [y, m, d] = r.date.split("-").map(Number); return new Date(y, m - 1, d); };
   const addMonths = (d, n) => { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; };
   const monthsFromSep = () => { const s = sepDate(); if (!s) return null; return (Date.now() - s.getTime()) / (30.44 * 864e5); };
@@ -738,43 +738,7 @@
   $$("[data-rsub-go]").forEach((b) => b.addEventListener("click", () => {
     $(`[data-rsub="${b.dataset.rsubGo}"]`).click(); $("#panel-retire").scrollIntoView({ behavior: "smooth" });
   }));
-  const courseEvents = () => (R.courses || []).filter((c) => c.start).map((c) => {
-    const [y, m, d] = c.start.split("-").map(Number), [y2, m2, d2] = (c.end || c.start).split("-").map(Number);
-    return { title: c.title, icon: "🎓", location: c.location || "", desc: "Retirement Transition Program week-long course. Spouses and partners attend Day 3.",
-      startDt: new Date(y, m - 1, d, 8, 0), endDt: new Date(y2, m2 - 1, d2, 16, 30), src: "k" };
-  });
-
   /* ---------------- Retirement: Program overview ---------------- */
-  $("#course-days").innerHTML = (window.COURSE_DAYS || []).map((d, i) => `
-    <details ${i === 0 ? "open" : ""}><summary><span class="day-tag">${esc(d.day)}</span> ${esc(d.title)}${d.spouse && /attend/.test(d.spouse) ? ` <span class="pill-spouse">Spouses</span>` : ""}</summary>
-      <div class="acc-body"><ul>${d.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>${d.spouse ? `<p class="small muted">👥 ${esc(d.spouse)}</p>` : ""}</div></details>`).join("");
-
-  function renderCourses() {
-    const evs = courseEvents();
-    $("#course-list").innerHTML = (R.courses || []).map((c) => {
-      const ev = evs.find((e) => e.title === c.title);
-      if (ev) return eventCard(ev);
-      return `<article class="card"><h3>🎓 ${esc(c.title)}</h3><p class="sub">${esc(c.note || "Dates to be announced")} · ${esc(c.location || "")}</p><p class="small muted">5 days · 25–30 seats · ask your association about release time.</p></article>`;
-    }).join("") || `<p class="muted">Course dates will be posted here.</p>`;
-  }
-
-  function myCohort() {
-    const r = store.get("retire", {}), mfs = monthsFromSep(), yos = Number(r.yos) || 0;
-    if (r.drop || (mfs !== null && mfs >= -24 && mfs < 0)) return 2027;
-    const now = yos && mfs !== null ? yos + mfs / 12 : yos; // years of service today
-    if (now >= 15) return 2028;
-    if (now >= 5) return 2029;
-    return null;
-  }
-  function renderRollout() {
-    const mine = myCohort();
-    $("#rollout").innerHTML = (window.ROLLOUT || []).map((c) => `
-      <div class="roll${c.year === mine ? " mine" : ""}">
-        <span class="roll-year">${c.year}</span>
-        <div><strong>${esc(c.who)}</strong><p class="small">${esc(c.need)}</p><span class="chip">${esc(c.length)}</span>${c.year === mine ? ` <span class="chip mine-chip">Your cohort</span>` : ""}</div>
-      </div>`).join("");
-  }
-
   function renderPath() {
     const mfs = monthsFromSep(), el = $("#path-you"), bar = $(".path-bar");
     const old = bar.querySelector(".path-marker"); if (old) old.remove();
@@ -811,7 +775,7 @@
       <div class="stat"><b>${days.toLocaleString()}</b><span>Days</span></div>
       <div class="stat"><b>${months}</b><span>Months</span></div>
       <div class="stat"><b>~${shifts.toLocaleString()}</b><span>Shifts left</span></div>
-      <p class="msg">${months < 6 ? "Final 6 months: separation packet, retiree health without a gap, records, LEOSA." : months < 12 ? "12–6 months out: take the course, verify your documentation, make FPPA elections with your spouse." : months < 24 ? "24–12 months out: join the program, get your FPPA estimate, start your head-to-toe assessment." : "More than 2 years out: come to a gathering and start building a life outside the badge."}${r.yos ? ` · ${esc(r.yos)} years of service` : ""}${r.drop ? " · DROP" : ""}</p>`;
+      <p class="msg">${months < 6 ? "Final 6 months: separation packet, retiree health without a gap, records, LEOSA." : months < 12 ? "12–6 months out: book your 1-on-1, get injuries documented while employed, make FPPA elections with your spouse." : months < 24 ? "24–12 months out: join the program, come to a gathering, get your FPPA estimate." : "More than 2 years out: come to a gathering and start building a life outside the badge."}${r.yos ? ` · ${esc(r.yos)} years of service` : ""}${r.drop ? " · DROP" : ""}</p>`;
   }
   rf.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -847,51 +811,7 @@
     const done = store.get("checklist", {}); done[id] = e.target.checked; store.set("checklist", done); renderChecklist();
   });
 
-  /* ---------------- Retirement: Tool 2 — head-to-toe assessment ---------------- */
-  const bf = $("#body-form");
-  bf.area.innerHTML = (window.BODY_AREAS || []).map((a) => `<option>${esc(a)}</option>`).join("");
-  const STATUS = { verified: "✅ Verified in records", maybe: "🟡 Maybe in records", not: "🔴 Not in records" };
-  function renderBody() {
-    const list = store.get("body", []);
-    $("#body-count").textContent = list.length;
-    const c = { verified: 0, maybe: 0, not: 0 }; list.forEach((b) => c[b.status]++);
-    $("#body-summary").innerHTML = list.length ? `<span class="bs v">✅ ${c.verified}</span><span class="bs m">🟡 ${c.maybe}</span><span class="bs n">🔴 ${c.not}</span>${c.not + c.maybe ? `<p class="small">Get the 🟡 and 🔴 items documented <strong>before</strong> your last day.</p>` : ""}` : "";
-    $("#body-list").innerHTML = list.map((b) => `
-      <li class="body-item s-${b.status}">
-        <div><small>${esc(b.area)}</small><strong>${esc(b.what)}</strong></div>
-        <select data-body-status="${b.id}" aria-label="Records status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === b.status ? "selected" : ""}>${v}</option>`).join("")}</select>
-        <button type="button" class="icon-btn" data-body-del="${b.id}" aria-label="Remove">✕</button>
-      </li>`).join("") || `<li class="muted small">Nothing added yet. Start at the top of your head and work down.</li>`;
-    $("#body-download").disabled = !list.length;
-  }
-  bf.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const what = bf.what.value.trim(); if (!what) return;
-    const list = store.get("body", []);
-    list.push({ id: Date.now().toString(36), area: bf.area.value, status: bf.status.value, what });
-    store.set("body", list); bf.what.value = ""; renderBody(); toast("Added");
-  });
-  $("#body-list").addEventListener("change", (e) => {
-    const id = e.target.dataset.bodyStatus; if (!id) return;
-    const list = store.get("body", []); const b = list.find((x) => x.id === id); if (b) b.status = e.target.value;
-    store.set("body", list); renderBody();
-  });
-  $("#body-list").addEventListener("click", (e) => {
-    const id = e.target.closest("[data-body-del]")?.dataset.bodyDel; if (!id) return;
-    store.set("body", store.get("body", []).filter((x) => x.id !== id)); renderBody();
-  });
-  $("#body-download").addEventListener("click", () => {
-    const list = store.get("body", []);
-    const lines = ["HEAD-TO-TOE INJURY & EXPOSURE SELF-ASSESSMENT", `Prepared ${new Date().toLocaleDateString()}`, ""];
-    (window.BODY_AREAS || []).forEach((a) => {
-      const items = list.filter((b) => b.area === a); if (!items.length) return;
-      lines.push(a.toUpperCase()); items.forEach((b) => lines.push(`  - ${b.what}  [${STATUS[b.status].replace(/^\S+\s/, "")}]`)); lines.push("");
-    });
-    lines.push("Items not verified in records should be documented while still employed.");
-    download("head-to-toe-assessment.txt", lines.join("\r\n"), "text/plain;charset=utf-8");
-  });
-
-  /* ---------------- Retirement: Tool 3 — 90-day structure ---------------- */
+  /* ---------------- Retirement: Tool 2 — 90-day structure ---------------- */
   const sf = $("#structure-form");
   sf.innerHTML = (window.STRUCTURE_FIELDS || []).map((f) => `<label>${esc(f.label)}<input name="${f.id}" placeholder="${esc(f.ph)}" autocomplete="off"></label>`).join("");
   const sdata = store.get("structure", {});
@@ -900,7 +820,7 @@
   sf.addEventListener("input", (e) => { const d = store.get("structure", {}); d[e.target.name] = e.target.value; store.set("structure", d); structCount(); });
   sf.addEventListener("submit", (e) => e.preventDefault());
 
-  /* ---------------- Retirement: Tool 4 — people to call ---------------- */
+  /* ---------------- Retirement: Tool 3 — people to call ---------------- */
   const doms = window.CALL_DOMAINS || [];
   const telOf = (ph) => (ph || "").replace(/[^\d+]/g, "");
   const callLink = (x, p) => telOf(p.phone).length >= 7 ? `<a class="btn call small" href="tel:${esc(telOf(p.phone))}" aria-label="Call ${esc(p.name || x.label)}">📞</a>` : `<span class="pr-gap"></span>`;
@@ -934,7 +854,6 @@
     if ($("#cal-include-community").checked) evs.push(...C.communityEvents.map((e) => ({ ...e, src: "c" })));
     const out = [];
     evs.forEach((ev) => occurrencesInMonth(ev, y, m).forEach((d) => out.push({ ...ev, startDt: withTime(d, ev.start), endDt: withTime(d, ev.end) })));
-    courseEvents().forEach((ev) => { if (ev.startDt.getFullYear() === y && ev.startDt.getMonth() === m) out.push(ev); });
     return out.sort((a, b) => a.startDt - b.startDt);
   }
   function renderCalendar() {
@@ -970,7 +889,7 @@
   const nav = R.navigation || {};
   $("#nav-appt-text").innerHTML = `30 minutes. It walks your checklist and routes you to the right door. It isn't advice. ${nav.phone || nav.email
     ? `Contact <strong>${esc(nav.name || "the program")}</strong>: ${nav.phone ? `<a href="tel:${esc(nav.phone.replace(/[^\d+]/g, ""))}">${esc(nav.phone)}</a>` : ""}${nav.phone && nav.email ? " · " : ""}${nav.email ? `<a href="mailto:${esc(nav.email)}">${esc(nav.email)}</a>` : ""}.`
-    : `Book it with the <strong>${esc(nav.name || "Retirement Transition Program")}</strong> before you leave the course. Contact details will be posted here.`}`;
+    : `Book it with the <strong>${esc(nav.name || "Retirement Transition Program")}</strong> Contact details will be posted here.`}`;
   $("#connect-list").innerHTML = (C.retirementContacts || []).map((c) => `
     <article class="card contact">
       <div><span class="domain">${esc(c.domain)}</span><h3>${esc(c.name)}</h3><p class="sub">${esc(c.desc)}</p></div>
@@ -983,8 +902,9 @@
   $("#retire-tips").innerHTML = (window.RETIRE_LEARN || []).map((t, i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(t.t)}</summary><div class="acc-body">${t.b}</div></details>`).join("") +
     `<p class="small muted learn-note">Education, not advice. The Department never gives individual financial advice. Talk to FPPA, Fidelity, or a qualified professional about your own situation.</p>`;
 
-  function renderRetire() { renderPath(); renderRollout(); renderCountdown(); renderChecklist(); renderCalendar(); }
-  renderCourses(); renderBody(); structCount(); renderPeople(); renderRetire();
+  function renderRetire() { renderPath(); renderCountdown(); renderChecklist(); renderCalendar(); }
+  store.del("body"); // the injury assessment was removed; clear any list saved by v5
+  structCount(); renderPeople(); renderRetire();
 
   /* ---------------- Box breathing ---------------- */
   const PHASES = [

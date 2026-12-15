@@ -12,7 +12,7 @@ A mobile-first Progressive Web App for law-enforcement wellness. It is plain HTM
 | Points | **My Week**: one-tap activity tracker (pick a type, tap minutes), weekly goal ring and streak, "Send my week for credit". **Import from your watch** (.gpx/.tcx from Garmin, Strava, etc.). Detailed form for checkups/labs/races, local log, CSV export |
 | Train | Workout plan generator (5 goals × 2–5 days × 3 equipment types) and a shift-work nutrition generator (calories, macros, and a meal timeline per shift) |
 | Community | Monthly event cards with "Add to Calendar" `.ics` downloads |
-| Retire | Retirement Transition Program for sworn members (24 months before to 24 months after separation). **Program:** the path, the week-long course day by day, course dates, the 2027–2029 rollout and the confidentiality statement. **My Plan:** countdown plus the four tools: a dated timeline checklist, a head-to-toe injury and exposure assessment, a 90-day structure plan, and people to call. **Calendar:** DPRA gatherings and courses. **Contacts:** FPPA, Fidelity, Denver OHR, DPRA, DPPA. **Learn.** |
+| Retire | Retirement Transition Program for sworn members (24 months before to 24 months after separation). **Program:** the path, gatherings, the 1-on-1 navigation appointment and the confidentiality statement. **My Plan:** countdown plus three tools: a dated timeline checklist, a 90-day structure plan, and people to call. **Calendar:** DPRA gatherings. **Contacts:** FPPA, Fidelity, Denver OHR, DPRA, DPPA. **Learn.** |
 | Toolkit | Animated box-breathing timer and tactical cards (driveway transition, graveyard sleep, role vs. identity) |
 
 ## Customize
@@ -23,7 +23,7 @@ Everything else is in `config.js`:
 - `weeklyGoalMinutes` / `weeklyGoalDays`: default weekly goal (officers can change their own)
 - `quickLinks`: Home tab links (replace the Axon link with your agency's Evidence.com address)
 - `peerSupport`: **placeholders (555 numbers). Replace them.**
-- `retirementProgram`: course dates (`start`/`end` as YYYY-MM-DD) and the navigation-appointment contact. `retirementContacts`: the Contacts list.
+- `retirementProgram`: the navigation-appointment contact. `retirementContacts`: the Contacts list.
 - `counseling`, `healthPlans`, `crisisLines`: verified December 2026. Re-check every year.
 - `communityEvents`, `retirementEvents`: recurring rules (for example, "3rd Saturday", optionally limited with `months: [1,3,5]`) keep the calendar current with no upkeep. One-time events can use `date: "YYYY-MM-DD"`.
 

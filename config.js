@@ -123,12 +123,6 @@ window.APP_CONFIG = {
   // Denver Office of Human Resources. Socials are run by the DPRA.
   // ---------------------------------------------------------------
   retirementProgram: {
-    // Week-long course: 5 days, twice a year, 25-30 seats. Add dates when
-    // they are set, e.g. { title: "Spring 2027 Course", start: "2027-04-12", end: "2027-04-16", location: "Off department property" }
-    courses: [
-      { title: "Spring 2027 Week-Long Course", start: null, end: null, location: "Off department property", note: "Dates to be announced" },
-      { title: "Fall 2027 Week-Long Course", start: null, end: null, location: "Off department property", note: "Dates to be announced" }
-    ],
     // Who books the 30-minute 1-on-1 navigation appointment (set when named)
     navigation: { name: "Retirement Transition Program Manager", phone: null, email: null }
   },
@@ -151,7 +145,7 @@ window.APP_CONFIG = {
       url: "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Work-With-Us/Denver-Police-Department-Retiree-Benefits" },
     { domain: "Social gatherings · mentors", name: "Denver Police Retirees Association (DPRA)", desc: "Runs the every-other-month gatherings and pairs retiree mentors. Join or reach them through their website.",
       url: "https://www.dpra.info/" },
-    { domain: "Your association", name: "Denver Police Protective Association (DPPA)", desc: "Questions about release time to attend the course.", url: "https://dppa.com/" },
+    { domain: "Your association", name: "Denver Police Protective Association (DPPA)", desc: "Contract and benefit questions from your association.", url: "https://dppa.com/" },
     { domain: "Medicare (at 65)", name: "Medicare.gov", desc: "Your enrollment window opens 3 months before the month you turn 65.", url: "https://www.medicare.gov/" },
     { domain: "Social Security (other jobs)", name: "my Social Security", desc: "Check credits from work outside DPD. The WEP and GPO reductions were repealed in January 2025.", url: "https://www.ssa.gov/myaccount/" }
   ]

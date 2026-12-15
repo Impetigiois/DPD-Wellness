@@ -62,15 +62,12 @@ window.RETIRE_PHASES = [
     ["b24-1", "Join the Retirement Transition Program (voluntary) and come to a DPRA social gathering"],
     ["b24-2", "Request your FPPA benefit estimate; learn your DROP options and deadlines"],
     ["b24-3", "Meet a Fidelity workplace consultant about your 457 plan"],
-    ["b24-4", "Start your head-to-toe injury & exposure self-assessment, with your spouse"],
     ["b24-5", "Talk at home: time, money, roles, and where you'll live"],
     ["b24-6", "Price retiree health coverage for every year between separation and Medicare at 65"],
     ["b24-7", "Get your annual physical and screenings while on active coverage"]
   ]},
   { id: "b12", label: "12–6 months before", from: -12, to: -6, items: [
-    ["b12-1", "Attend the week-long course (spouse/partner on Day 3)"],
-    ["b12-2", "Book your 30-minute 1-on-1 navigation appointment before leaving the course"],
-    ["b12-3", "Check your self-assessment against your records: verified · maybe · not in records"],
+    ["b12-2", "Book your 30-minute 1-on-1 navigation appointment"],
     ["b12-4", "Create any workers' comp or FPPA disability documentation now, while still employed"],
     ["b12-5", "Decide payout and survivor elections with your spouse, through FPPA"],
     ["b12-6", "Update beneficiary designations on every account, your will, and powers of attorney"],
@@ -102,23 +99,6 @@ window.RETIRE_PHASES = [
   ]}
 ];
 
-window.COURSE_DAYS = [
-  { day: "Day 1", title: "Who you are without the badge", points: ["The hypervigilance rollercoaster", "The \"usta\" problem", "Identity fusion with the job", "What actually happens on the timeline", "Small groups: who are you when nobody needs you?"], spouse: "Optional evening dinner with recent retirees" },
-  { day: "Day 2", title: "The body and the mind keep score", points: ["Decompression physiology: sleep, hypervigilance, alcohol as the off-switch", "Accumulated trauma", "Behavioral health with clinicians who work with cops; peer support present", "Afternoon: start your head-to-toe injury & exposure assessment"] },
-  { day: "Day 3", title: "The household", points: ["The person who is suddenly home", "Roles and territory", "What the spouse has been carrying, and losing", "Financial reality as household stability: the premium gap to Medicare (FPPA / Fidelity, education only)"], spouse: "Spouses and partners attend" },
-  { day: "Day 4", title: "Purpose, structure, and the tribe", points: ["What replaces the mission", "2,000 unstructured hours a year", "The tribe problem", "Service without a badge", "One honest block on second careers (referral)", "Retiree panel: 1-, 5- and 15-year retirees"] },
-  { day: "Day 5", title: "The landing plan and close-out", points: ["Build your plan: timeline, assessment, 90-day structure, people to call", "Administrative close-out: separation packet, leave payout, retiree health, records, LEOSA, subpoenas, beneficiaries", "Leave connected: 1-on-1 booked, DPRA mentor paired, next gathering on your calendar"] }
-];
-
-window.ROLLOUT = [
-  { year: 2027, who: "Entering DROP, or within 2 years of retirement", need: "Landing: damage control, documentation, a soft landing.", length: "5-day course" },
-  { year: 2028, who: "15–20 years of service", need: "Decisions: choices are still open, and it feels real.", length: "2-day course" },
-  { year: 2029, who: "5–10 years of service", need: "Inoculation: build a life outside the badge early.", length: "1-day course" }
-];
-
-window.BODY_AREAS = ["Head, neck & concussions", "Vision & hearing", "Shoulders, arms & hands", "Back & spine", "Hips, knees & legs", "Feet & ankles",
-  "Heart, lungs & blood pressure", "Exposures: chemicals, smoke, fentanyl, biohazards", "Skin & sun", "Sleep & mental health", "Other"];
-
 window.CALL_DOMAINS = [
   { id: "fppa", label: "Pension (FPPA)", hint: "FPPA member services" },
   { id: "fidelity", label: "457 plan (Fidelity)", hint: "Workplace consultant" },
@@ -148,7 +128,6 @@ window.RETIRE_LEARN = [
   { t: "👥 The tribe problem", b: `<p>Most officers' social world is other officers, and it thins fast after separation. Non-police friendships generally have to be built rather than found, and that's harder at 55 than at 30. The DPRA gatherings exist for exactly this.</p>` },
   { t: "🏠 The person who is suddenly home", b: `<ul><li>Two decades of a household organized around one person being absent, unpredictable, and emotionally unavailable. Retirement reverses all three at once.</li><li>Your spouse has run the household for twenty years and doesn't necessarily want a new supervisor. Talk about roles and territory.</li><li>Your spouse is losing things too: the schedule, the income structure, the police family.</li></ul>` },
   { t: "💵 Money as household stability", b: `<ul><li><strong>The big one: the retiree health premium gap.</strong> Separating in your early-to-mid 50s can mean a decade or more before Medicare.</li><li>Pension, DROP and survivor elections: <strong>FPPA</strong>. 457 plan: <strong>Fidelity</strong> workplace consultant.</li><li>The Department educates but never advises. For individual advice, see FPPA, Fidelity, or an independent fiduciary.</li></ul>` },
-  { t: "🩺 Document injuries and exposures now", b: `<p>Do a head-to-toe self-assessment with your spouse: every injury, exposure, and condition, marked <em>verified in records</em>, <em>maybe in records</em>, or <em>not in records</em>. It supports workers' compensation and FPPA disability documentation. <strong>Documentation you don't create while employed can't be created later.</strong> (My Plan → Head-to-toe assessment.)</p>` },
   { t: "🤝 Service without a badge", b: `<p>Many retirees who do well find something that still looks like service: training, mentoring, coaching, volunteering, faith communities, veteran and first-responder organizations. Second careers are a referral, not the plan. Ask at your 1-on-1 navigation appointment.</p>` },
   { t: "📋 Administrative close-out", b: `<ul><li>Separation packet and leave payout (Denver HR)</li><li>Retiree health enrollment deadlines</li><li>Personnel and training records</li><li>LEOSA credential and the annual firearms qualification</li><li>Pending cases and post-retirement subpoena obligations</li><li>Beneficiary designations across every account</li></ul>` },
   { t: "❤️ Why the two years after matter", b: `<p>The period after separation is a real risk period, and it's the part most programs miss. That's why the gatherings continue for years after the badge comes off. Peer support, our counseling partners, Copline and 988 all serve retirees.</p>` }
