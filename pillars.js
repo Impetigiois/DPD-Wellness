@@ -54,7 +54,9 @@ window.PILLARS = [
       "Peer support is cops talking to cops. Reaching out early shows good judgment.",
       "If thoughts of suicide show up, for you or for someone you work with, call or text 988 or reach a peer supporter. Asking early is always okay."
     ],
-    videos: []
+    videos: [
+      { title: "At a low point? Watch this", url: "https://youtube.com/shorts/XnjiprcNurg" }
+    ]
   },
   {
     id: "relational",

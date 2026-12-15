@@ -374,6 +374,22 @@
     if (added) { renderLog(); toast(`Imported ${added} workout${added > 1 ? "s" : ""}`); }
   });
 
+  /* ---------------- Videos ---------------- */
+  function mountVideo(vid, el) {
+    const yt = vid.url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/), vm = vid.url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    const tall = /shorts\//.test(vid.url);
+    const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1` : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1` : null;
+    el.innerHTML = `<button type="button" class="pt-video-btn"><span class="play" aria-hidden="true">▶</span><span><strong>Watch</strong><small>${esc(vid.title || "Video")}${tall ? " · 1 min" : ""}</small></span></button>`;
+    el.querySelector("button").addEventListener("click", () => {
+      if (!embed) return window.open(vid.url, "_blank", "noopener");
+      el.innerHTML = `<div class="video-wrap${tall ? " tall" : ""}"><iframe src="${esc(embed)}" title="${esc(vid.title || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    });
+  }
+  if (C.lowPointVideo && C.lowPointVideo.url) {
+    $("#lowpoint-video").hidden = false;
+    mountVideo(C.lowPointVideo, $("#lowpoint-video .featured"));
+  }
+
   /* ---------------- Home: greeting, Pillar of the Day, quick links ---------------- */
   (function home() {
     const now = new Date(), h = now.getHours(), p = store.get("profile", {});
@@ -390,14 +406,10 @@
     $("#pt-blurb").textContent = pl.blurb; $("#pt-msg").textContent = msg;
     $("#pt-next").textContent = P[(idx + 1) % P.length].name;
     const vid = (pl.videos || []).length ? pl.videos[round % pl.videos.length] : null;
-    if (vid) {
-      const yt = vid.url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/), vm = vid.url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1` : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1` : null;
-      $("#pt-video").innerHTML = `<button type="button" class="pt-video-btn" ${embed ? "" : `data-href="${esc(vid.url)}"`}><span class="play" aria-hidden="true">▶</span><span><strong>Today's video</strong><small>${esc(vid.title || "Watch")}</small></span></button>`;
-      $("#pt-video button").addEventListener("click", (e) => {
-        if (!embed) return window.open(vid.url, "_blank", "noopener");
-        $("#pt-video").innerHTML = `<div class="video-wrap"><iframe src="${esc(embed)}" title="${esc(vid.title || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
-      });
+    if (vid) mountVideo(vid, $("#pt-video"));
+    if (C.featuredVideo && C.featuredVideo.url) {
+      $("#featured-video").hidden = false;
+      mountVideo(C.featuredVideo, $("#featured-video .featured"));
     }
     if (navigator.share) {
       const sb = $("#pt-share"); sb.hidden = false;

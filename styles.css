@@ -614,3 +614,8 @@ label.check input { width: 20px; height: 20px; min-height: 0; accent-color: var(
   .pl-name { overflow: visible; font-size: .92rem; }
   .hn span { font-size: .72rem; }
 }
+
+.featured { padding: 12px; }
+.featured .pt-video-btn { margin-top: 0; border: 0; box-shadow: none; padding: 6px; }
+.video-wrap.tall { aspect-ratio: 9 / 16; max-width: 300px; margin: 0 auto; }
+.featured .video-wrap { margin-top: 0; }

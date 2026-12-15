@@ -1,5 +1,5 @@
 /* DPD Wellness service worker — bump CACHE_VERSION after any change */
-const CACHE_VERSION = "dpdw-v3";
+const CACHE_VERSION = "dpdw-v4";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./config.js", "./data.js", "./pillars.js", "./app.js", "./manifest.json",
   "./icons/favicon.png", "./icons/icon-maskable-512.png",

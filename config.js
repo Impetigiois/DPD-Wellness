@@ -12,6 +12,13 @@ window.APP_CONFIG = {
   // Destination for "Send to Wellness Email" on the Wellness Points tab
   wellnessEmail: "wellness@agencydomain.org",
 
+  // Home tab featured video (shows every day under the Pillar of the Day).
+  // Set to null to hide. Per-pillar videos go in pillars.js.
+  featuredVideo: { title: "DPD Wellness: overall", url: "https://youtube.com/shorts/X0CinhAyrcI" },
+
+  // Support tab video for someone at a low point (set to null to hide)
+  lowPointVideo: { title: "At a low point? Watch this", url: "https://youtube.com/shorts/XnjiprcNurg" },
+
   // Weekly activity tracker defaults (each officer can change their own goal)
   // 150 min/week of moderate activity is the CDC adult guideline.
   weeklyGoalMinutes: 150,
