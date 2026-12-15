@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DPD Wellness</title>
+  <meta name="description" content="Confidential wellness, peer support, training, nutrition and retirement resources for officers and their families.">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DPD Wellness">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/favicon.png" type="image/png">
+  <link rel="preload" href="icons/logo-silver.webp" as="image" type="image/webp">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="splash" aria-hidden="true">
+    <img src="icons/logo-silver.webp" alt="" width="200" height="200">
+    <p class="splash-name">DPD Wellness</p>
+    <p class="splash-tag">Strong body · Steady mind · Supported family</p>
+  </div>
+
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-mark" src="icons/logo-navy.webp" alt="" width="44" height="44">
+      <div>
+        <h1 id="agency-name">DPD Wellness</h1>
+        <p id="agency-tagline" class="tagline">Officer &amp; Family Wellness Program</p>
+      </div>
+    </div>
+    <a class="header-crisis" href="tel:988" aria-label="Call 988 Suicide and Crisis Lifeline">
+      <span class="pulse" aria-hidden="true"></span> <span class="hc-label">Crisis ·</span> 988
+    </a>
+  </header>
+
+  <nav class="tabbar" aria-label="Main sections">
+    <div role="tablist" class="tabbar-inner">
+      <button role="tab" id="tab-support" aria-controls="panel-support" aria-selected="true" data-tab="support"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 15.5s-3.2-1.9-3.2-4.1a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.2-3.2 4.1-3.2 4.1z"/></svg></span><span class="tl">Support</span></button>
+      <button role="tab" id="tab-points" aria-controls="panel-points" aria-selected="false" tabindex="-1" data-tab="points"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/><path d="m12 6.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></svg></span><span class="tl">Points</span></button>
+      <button role="tab" id="tab-train" aria-controls="panel-train" aria-selected="false" tabindex="-1" data-tab="train"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="tl">Train</span></button>
+      <button role="tab" id="tab-community" aria-controls="panel-community" aria-selected="false" tabindex="-1" data-tab="community"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg></span><span class="tl">Community</span></button>
+      <button role="tab" id="tab-retire" aria-controls="panel-retire" aria-selected="false" tabindex="-1" data-tab="retire"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5.5 18a6.5 6.5 0 0 1 13 0"/><path d="M12 4v3M4.2 9.2l2.1 2.1M19.8 9.2l-2.1 2.1M3 21h18"/></svg></span><span class="tl">Retire</span></button>
+      <button role="tab" id="tab-toolkit" aria-controls="panel-toolkit" aria-selected="false" tabindex="-1" data-tab="toolkit"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span><span class="tl">Toolkit</span></button>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================ SUPPORT ============================ -->
+    <section id="panel-support" role="tabpanel" aria-labelledby="tab-support" class="panel">
+      <div class="hero hero-support">
+        <div class="hero-text">
+          <p class="eyebrow">Confidential · 24/7</p>
+          <h2 class="hero-title">We've got your back.</h2>
+          <p class="hero-sub">Peer support, counseling and crisis lines for officers and their families — one tap away.</p>
+          <div class="hero-actions">
+            <a class="btn hero-btn" href="#peer-anchor">Talk to a peer</a>
+            <a class="btn hero-btn ghost" href="#counsel-anchor">Find a counselor</a>
+          </div>
+        </div>
+        <img class="hero-logo hero-logo-silver" src="icons/logo-silver.webp" alt="" loading="lazy">
+      </div>
+      <div class="crisis-banner" role="note">
+        <span class="cb-icon" aria-hidden="true">❤</span><div><strong>In danger right now?</strong> Call <a href="tel:911">911</a> or <a href="tel:988">988</a>. You are not alone — reaching out is a tactical decision, not a weakness.</div>
+      </div>
+
+      <h2 class="section-title">24/7 Crisis Lines</h2>
+      <div class="grid" id="crisis-list"></div>
+
+      <h2 class="section-title" id="peer-anchor">Agency Peer Support Team</h2>
+      <p class="muted">Peers who've worn the uniform. Conversations are confidential under agency peer-support policy.</p>
+      <div class="grid grid-2" id="peer-list"></div>
+
+      <h2 class="section-title" id="counsel-anchor">Clinical Counseling</h2>
+      <div class="grid" id="counsel-list"></div>
+
+      <h2 class="section-title">Health Plan Mental Health Lines</h2>
+      <p class="muted">Use your insurance for ongoing therapy or psychiatry beyond agency-covered sessions. Always confirm with the number on your member ID card.</p>
+      <div class="grid grid-2" id="plan-list"></div>
+
+      <h2 class="section-title">Spousal &amp; Family Support</h2>
+      <div class="accordion">
+        <details>
+          <summary>Shift-Work Decompression at Home</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>Agree on a "landing window."</strong> 20–30 minutes after arriving home where your officer isn't asked to make decisions. Shower, change, eat.</li>
+              <li><strong>Protect sleep like a schedule.</strong> After nights, treat their sleep block as a non-negotiable appointment — blackout room, phones silenced, kids briefed.</li>
+              <li><strong>Plan connection, not just time.</strong> One fixed "anchor" each week (breakfast after graveyard, a walk on day off) beats waiting for a free evening.</li>
+              <li><strong>Share the calendar.</strong> Post the rotation where everyone sees it so holidays, court and overtime aren't surprises.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Recognizing Cumulative Stress</summary>
+          <div class="acc-body">
+            <p>Cumulative stress builds call-by-call, not from one event. Watch for <strong>changes from their normal</strong> lasting 2+ weeks:</p>
+            <ul>
+              <li>Irritability, emotional numbness, or "I'm fine" on repeat</li>
+              <li>Sleep disruption, nightmares, or sleeping all day off</li>
+              <li>More alcohol, energy drinks, or isolating in the garage/phone</li>
+              <li>Hypervigilance in public (back to the wall, scanning exits) increasing</li>
+              <li>Loss of interest in hobbies, kids' activities, or friends outside the job</li>
+              <li>Cynicism spreading to everyone, including family</li>
+            </ul>
+            <p>Seeing several? Encourage a confidential check-in with Peer Support or counseling — or call yourself. <strong>Families can call directly.</strong></p>
+          </div>
+        </details>
+        <details>
+          <summary>The Driveway Transition</summary>
+          <div class="acc-body">
+            <p>Before walking in, officers can use a 2-minute reset in the car (see the Toolkit tab). Family can help by:</p>
+            <ul>
+              <li>Using a simple greeting ritual — hug, "glad you're home," no immediate questions.</li>
+              <li>Saving logistics (bills, kid problems) for after the landing window.</li>
+              <li>Agreeing on a signal for "rough shift — I need a minute" that isn't taken personally.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Direct Family Access to Counseling</summary>
+          <div class="acc-body">
+            <p>Spouses, partners and children can call our clinical partners <strong>directly, without the officer's permission or knowledge</strong>. Sessions are confidential and not reported to the agency.</p>
+            <ul>
+              <li><strong>Nicoletti-Flater Associates:</strong> <a href="tel:+13039891617">303-989-1617</a></li>
+              <li><strong>Code-4 Counseling:</strong> <a href="tel:+13033512445">303-351-2445</a> (also sees children of first responders)</li>
+              <li>Or use your health plan lines above (UnitedHealthcare / Kaiser).</li>
+            </ul>
+            <p class="muted small">Number of agency-covered sessions varies by contract — the counselor's intake team will confirm.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================ POINTS ============================ -->
+    <section id="panel-points" role="tabpanel" aria-labelledby="tab-points" class="panel" hidden>
+      <div class="hero hero-points">
+        <div class="hero-text">
+          <p class="eyebrow">Wellness Points</p>
+          <h2 class="hero-title">Every healthy choice counts.</h2>
+          <p class="hero-sub">Log workouts, checkups and mental-health check-ins for department credit.</p>
+        </div>
+        <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
+      </div>
+      <h2 class="section-title">Log a Wellness Activity</h2>
+      <p class="muted">Earn department wellness credit. Your log is stored only on this device.</p>
+      <form id="points-form" class="card form" novalidate>
+        <div class="row">
+          <label>Officer Name<input name="name" required autocomplete="name"></label>
+          <label>Serial / Badge #<input name="badge" required inputmode="numeric"></label>
+        </div>
+        <div class="row">
+          <label>Date<input type="date" name="date" required></label>
+          <label>Category
+            <select name="category" required>
+              <option>Standard Workout</option>
+              <option>Run/Cardio</option>
+              <option>Annual Doctor/Physical Exam</option>
+              <option>Blood Panel/Lab Work</option>
+              <option>Marathon/Organized Race</option>
+              <option>Mental Health Check-In</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Duration / Details<input name="details" placeholder="e.g. 45 min · upper body / 5K in 27:10"></label>
+        <label>Notes<textarea name="notes" rows="3" placeholder="Optional"></textarea></label>
+        <p class="form-error" id="points-error" role="alert"></p>
+        <div class="btn-row">
+          <button type="submit" class="btn primary" data-action="save">Save to My Log</button>
+          <button type="button" class="btn" id="points-email">✉ Send to Wellness Email</button>
+        </div>
+        <p class="muted small">Email goes to <span id="wellness-email-label"></span>. Your device's mail app opens with the entry pre-filled — nothing is sent until you hit Send.</p>
+      </form>
+
+      <div class="section-head">
+        <h2 class="section-title">My Log</h2>
+        <div class="btn-row">
+          <button class="btn small" id="log-export">Export CSV</button>
+          <button class="btn small danger" id="log-clear">Clear</button>
+        </div>
+      </div>
+      <div class="stats" id="log-stats"></div>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead><tr><th>Date</th><th>Category</th><th>Details</th><th>Notes</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================ TRAIN ============================ -->
+    <section id="panel-train" role="tabpanel" aria-labelledby="tab-train" class="panel" hidden>
+      <div class="hero hero-train">
+        <div class="hero-text">
+          <p class="eyebrow">Train &amp; Fuel</p>
+          <h2 class="hero-title">Built for the shift you work.</h2>
+          <p class="hero-sub">Personal workout plans and shift-smart nutrition, generated in seconds.</p>
+        </div>
+        <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
+      </div>
+      <div class="subtabs" role="tablist" aria-label="Training and diet">
+        <button role="tab" aria-selected="true" data-sub="workout" class="subtab">Workout Plan</button>
+        <button role="tab" aria-selected="false" data-sub="diet" class="subtab">Shift-Work Nutrition</button>
+      </div>
+
+      <div class="subpanel" id="sub-workout">
+        <form id="workout-form" class="card form">
+          <label>Primary Goal
+            <select name="goal">
+              <option value="strength">Strength &amp; Power</option>
+              <option value="hypertrophy">Hypertrophy</option>
+              <option value="tactical">Tactical Conditioning</option>
+              <option value="endurance">Running / Endurance</option>
+              <option value="lowback">Low-Back Friendly</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Days / Week
+              <select name="days"><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+            </label>
+            <label>Equipment
+              <select name="equip">
+                <option value="gym">Full Gym</option>
+                <option value="minimal">Minimal / Garage Gym</option>
+                <option value="bw">Bodyweight</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary">Generate Plan</button>
+            <button type="button" class="btn" id="workout-save" disabled>Save Plan</button>
+            <button type="button" class="btn" id="workout-print" disabled>Print</button>
+          </div>
+          <p class="muted small" id="workout-saved-note"></p>
+        </form>
+        <div id="workout-output"></div>
+      </div>
+
+      <div class="subpanel" id="sub-diet" hidden>
+        <form id="diet-form" class="card form">
+          <div class="row">
+            <label>Goal
+              <select name="goal">
+                <option value="loss">Fat Loss</option>
+                <option value="gain">Muscle Gain</option>
+                <option value="maint" selected>Maintenance</option>
+              </select>
+            </label>
+            <label>Body Weight (lbs)<input type="number" name="weight" min="90" max="450" value="190" required inputmode="numeric"></label>
+          </div>
+          <label>Shift
+            <select name="shift">
+              <option value="day">Day Shift (≈07:00–17:00)</option>
+              <option value="swing">Swing Shift (≈15:00–01:00)</option>
+              <option value="night">Graveyard / Night Shift (≈21:00–07:00)</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn primary">Build My Day</button>
+            <button type="button" class="btn" id="diet-save" disabled>Save</button>
+          </div>
+          <p class="muted small">Estimates for healthy adults. Check with your physician if you have medical conditions.</p>
+        </form>
+        <div id="diet-output"></div>
+      </div>
+    </section>
+
+    <!-- ============================ COMMUNITY ============================ -->
+    <section id="panel-community" role="tabpanel" aria-labelledby="tab-community" class="panel" hidden>
+      <div class="hero hero-community">
+        <div class="hero-text">
+          <p class="eyebrow">Community</p>
+          <h2 class="hero-title">Stronger together.</h2>
+          <p class="hero-sub">Coffee, races, family days and challenges with the people who get it.</p>
+        </div>
+        <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
+      </div>
+      <h2 class="section-title">Upcoming Wellness Events</h2>
+      <p class="muted">Tap "Add to Calendar" to download an .ics file for iPhone, Android, Outlook or Google Calendar.</p>
+      <div class="grid grid-2" id="community-list"></div>
+    </section>
+
+    <!-- ============================ RETIRE ============================ -->
+    <section id="panel-retire" role="tabpanel" aria-labelledby="tab-retire" class="panel" hidden>
+      <div class="hero hero-retire">
+        <div class="hero-text">
+          <p class="eyebrow">Retirement</p>
+          <h2 class="hero-title">Your next chapter, planned well.</h2>
+          <p class="hero-sub">Countdown, checklist, events and mentors for a confident transition.</p>
+        </div>
+        <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
+      </div>
+      <div class="subtabs" role="tablist" aria-label="Retirement">
+        <button role="tab" aria-selected="true" data-rsub="plan" class="subtab">My Plan</button>
+        <button role="tab" aria-selected="false" data-rsub="calendar" class="subtab">Calendar</button>
+        <button role="tab" aria-selected="false" data-rsub="connect" class="subtab">Connections</button>
+        <button role="tab" aria-selected="false" data-rsub="tips" class="subtab">Tips</button>
+      </div>
+
+      <div class="rsub" id="rsub-plan">
+        <div class="card">
+          <h3>Retirement Countdown</h3>
+          <form id="retire-form" class="form">
+            <div class="row">
+              <label>Target retirement date<input type="date" name="date"></label>
+              <label>Years of service at retirement<input type="number" name="yos" min="0" max="45" placeholder="e.g. 25"></label>
+            </div>
+            <button class="btn primary" type="submit">Save</button>
+          </form>
+          <div id="retire-countdown" class="countdown" aria-live="polite"></div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Readiness Checklist</h2>
+          <span class="pill" id="checklist-progress">0%</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="checklist-bar"></div></div>
+        <div class="accordion" id="retire-checklist"></div>
+      </div>
+
+      <div class="rsub" id="rsub-calendar" hidden>
+        <div class="card cal-card">
+          <div class="cal-head">
+            <button class="btn small" id="cal-prev" aria-label="Previous month">‹</button>
+            <h3 id="cal-title"></h3>
+            <button class="btn small" id="cal-next" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-grid" id="cal-grid" role="grid"></div>
+          <label class="check small"><input type="checkbox" id="cal-include-community"> Also show community wellness events</label>
+        </div>
+        <h2 class="section-title" id="cal-list-title">Events this month</h2>
+        <div class="grid grid-2" id="cal-list"></div>
+      </div>
+
+      <div class="rsub" id="rsub-connect" hidden>
+        <h2 class="section-title">Benefits &amp; Resources</h2>
+        <div class="grid grid-2" id="connect-list"></div>
+        <h2 class="section-title">Retiree Mentors</h2>
+        <p class="muted">Retirees who volunteer to talk through the transition. Reach out — they asked to hear from you.</p>
+        <div class="grid grid-2" id="mentor-list"></div>
+        <h2 class="section-title">Mental Health Still Applies</h2>
+        <div class="card">
+          <p>Retirement is one of the highest-risk transitions in a law-enforcement career. Copline, Peer Support, and our counseling partners serve retirees too.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="tel:+18002675463">Call Copline</a>
+            <a class="btn" href="tel:988">Call 988</a>
+            <button class="btn" data-goto="support">All Support Lines</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rsub" id="rsub-tips" hidden>
+        <div class="accordion" id="retire-tips"></div>
+      </div>
+    </section>
+
+    <!-- ============================ TOOLKIT ============================ -->
+    <section id="panel-toolkit" role="tabpanel" aria-labelledby="tab-toolkit" class="panel" hidden>
+      <div class="hero hero-toolkit">
+        <div class="hero-text">
+          <p class="eyebrow">Toolkit</p>
+          <h2 class="hero-title">Reset. Breathe. Come home.</h2>
+          <p class="hero-sub">Quick tools to decompress after the shift and protect your sleep.</p>
+        </div>
+        <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
+      </div>
+      <h2 class="section-title">Box Breathing</h2>
+      <div class="card breath-card">
+        <div class="breath-stage">
+          <div class="breath-box" id="breath-box" aria-hidden="true"><div class="breath-dot" id="breath-dot"></div></div>
+          <div class="breath-circle" id="breath-circle">
+            <img class="breath-logo" src="icons/logo-white.webp" alt="">
+            <span id="breath-phase">Ready</span>
+            <span id="breath-count" class="breath-count">4</span>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="assertive" id="breath-sr"></p>
+        <div class="btn-row center">
+          <button class="btn primary" id="breath-toggle">Start</button>
+          <span class="muted small">Rounds: <strong id="breath-rounds">0</strong></span>
+        </div>
+        <p class="muted small center">4s inhale · 4s hold · 4s exhale · 4s hold. Aim for 4–6 rounds. Used by SWAT, pilots and special operations to lower heart rate under stress.</p>
+      </div>
+
+      <h2 class="section-title">Tactical Cards</h2>
+      <div class="accordion">
+        <details>
+          <summary>🚗 The Driveway Transition (End-of-Watch Reset)</summary>
+          <div class="acc-body">
+            <ol>
+              <li><strong>Park &amp; power down (30s).</strong> Engine off, radio off, phone face-down.</li>
+              <li><strong>Box breathe 4 rounds (60s).</strong> Drop shoulders, unclench jaw.</li>
+              <li><strong>Bookend the shift (20s).</strong> Name one thing that went right and one thing you're leaving in the car.</li>
+              <li><strong>Physical marker.</strong> Take off the duty belt / badge before the door. The uniform stays outside the role of parent or partner.</li>
+              <li><strong>Choose your entrance.</strong> Decide who you'll be when you walk in: "Dad," "partner," "friend." Then go.</li>
+            </ol>
+            <p class="muted small">Rough call? Text a peer before you go inside. You don't have to carry it in.</p>
+          </div>
+        </details>
+        <details>
+          <summary>🌙 Graveyard Shift Sleep Hygiene</summary>
+          <div class="acc-body">
+            <ul>
+              <li><strong>Anchor sleep:</strong> Keep a core 4-hour block at the same time every day, even on days off. Add a nap to reach 7–8 hrs total.</li>
+              <li><strong>Sunglasses home.</strong> Wear dark/amber glasses on the drive home to keep morning light from resetting your clock.</li>
+              <li><strong>Cave mode:</strong> Blackout curtains, 65–68°F, white noise, phone on Do Not Disturb with emergency bypass for family.</li>
+              <li><strong>Caffeine cutoff:</strong> None in the last 6 hours before planned sleep (for nights, usually ~02:00).</li>
+              <li><strong>Pre-shift nap:</strong> 20–90 minutes before graveyard boosts alertness on the drive home.</li>
+              <li><strong>Light on shift:</strong> Bright light in the first half of shift, dim in the last 2 hours.</li>
+              <li><strong>Alcohol isn't sleep.</strong> It knocks you out but wrecks deep and REM sleep.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>🧭 Perspective: Separating Role from Identity</summary>
+          <div class="acc-body">
+            <p>"Officer" is something you <em>do</em> — it's not all of who you <em>are</em>. When the badge becomes your whole identity, every bad call, IA complaint, injury or retirement feels like losing yourself.</p>
+            <ul>
+              <li><strong>List your other roles.</strong> Parent, coach, partner, athlete, builder, friend. Invest in at least two weekly.</li>
+              <li><strong>Keep non-cop friends.</strong> People who knew you before, and who talk about anything but the job.</li>
+              <li><strong>Values over titles.</strong> Courage, service, protection — these travel with you to any role.</li>
+              <li><strong>Notice the hypervigilance tax.</strong> Threat-scanning is a tool for duty. Practice consciously "putting it down" off-duty.</li>
+              <li><strong>Plan for the end on day one.</strong> Every career ends. The officers who retire well built a life outside the badge long before their last shift.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="card privacy">
+        <h3>🔒 Your Privacy</h3>
+        <p>Everything you enter in this app — logs, workout plans, nutrition, retirement checklist — is stored only in this browser on this device. Nothing is sent to the agency unless you choose "Send to Wellness Email."</p>
+        <button class="btn small danger" id="wipe-all">Erase all my data on this device</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <img src="icons/logo-navy.webp" alt="" width="72" height="72" loading="lazy">
+    <p><strong>DPD Wellness</strong><br>Confidential · Your data stays on this device</p>
+    <p class="small">In crisis? Call or text <a href="tel:988">988</a> · Copline <a href="tel:+18002675463">1-800-267-5463</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
