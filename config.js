@@ -7,7 +7,7 @@
 
 window.APP_CONFIG = {
   agencyName: "DPD Wellness",
-  agencyTagline: "Officer & Family Wellness Program",
+  agencyTagline: "Sworn Officer & Family Wellness",
 
   // Destination for "Send to Wellness Email" on the Wellness Points tab
   wellnessEmail: "wellness@agencydomain.org",
@@ -117,29 +117,42 @@ window.APP_CONFIG = {
     { title: "Graveyard Shift Wellness Huddle", icon: "🌙", recur: { nth: 2, weekday: 4 }, start: "05:30", end: "06:15", location: "Virtual (Teams)", desc: "Sleep, nutrition and decompression check-in built for night watch." }
   ],
 
+  // ---------------------------------------------------------------
+  // RETIREMENT TRANSITION PROGRAM (sworn members)
+  // Pension = FPPA. HR / benefits / separation = City & County of
+  // Denver Office of Human Resources. Socials are run by the DPRA.
+  // ---------------------------------------------------------------
+  retirementProgram: {
+    // Week-long course: 5 days, twice a year, 25-30 seats. Add dates when
+    // they are set, e.g. { title: "Spring 2027 Course", start: "2027-04-12", end: "2027-04-16", location: "Off department property" }
+    courses: [
+      { title: "Spring 2027 Week-Long Course", start: null, end: null, location: "Off department property", note: "Dates to be announced" },
+      { title: "Fall 2027 Week-Long Course", start: null, end: null, location: "Off department property", note: "Dates to be announced" }
+    ],
+    // Who books the 30-minute 1-on-1 navigation appointment (set when named)
+    navigation: { name: "Retirement Transition Program Manager", phone: null, email: null }
+  },
+
+  // Calendar. recur.months limits a rule to certain months (1-12).
   retirementEvents: [
-    { title: "Pre-Retirement Planning Seminar", icon: "📋", recur: { nth: 2, weekday: 2 }, start: "13:00", end: "16:00", location: "HQ Training Room B", desc: "Pension options, DROP, retiree health and the timeline. Spouses strongly encouraged." },
-    { title: "Pension & Financial Q&A (FPPA)", icon: "💵", recur: { nth: 4, weekday: 3 }, start: "10:00", end: "11:30", location: "Virtual", desc: "Ask benefits staff and a fee-only planner your questions. Bring your benefit estimate." },
-    { title: "Retiree Breakfast", icon: "🍳", recur: { nth: 1, weekday: 5 }, start: "08:00", end: "09:30", location: "Retired Officers Assoc. Hall", desc: "Monthly retiree meetup. Active officers within 5 years of retirement are welcome." },
-    { title: "LEOSA / HR-218 Qualification Day", icon: "🎯", recur: { nth: 3, weekday: 2 }, start: "09:00", end: "12:00", location: "Agency Range", desc: "Annual retired-officer firearms qualification for LEOSA carry credentials." },
-    { title: "Second-Career Workshop", icon: "🧭", recur: { nth: 3, weekday: 4 }, start: "18:00", end: "19:30", location: "Virtual", desc: "Translating police skills into investigations, security, training, teaching and consulting." }
+    { title: "DPRA Social Gathering", icon: "☕", recur: { nth: 2, weekday: 6, months: [1, 3, 5, 7, 9, 11] }, start: "08:00", end: "09:30",
+      location: "Off department property (DPRA will confirm)",
+      desc: "Breakfast or coffee every other month, run by the Denver Police Retirees Association. Pre-retirees, recent retirees and long-retired members together. No agenda, attendance never recorded. Date and place are placeholders until DPRA confirms." }
   ],
 
-  // ---------------------------------------------------------------
-  // Retirement connections (verify / replace with agency contacts)
-  // ---------------------------------------------------------------
-  retirementConnections: [
-    { name: "FPPA — Fire & Police Pension Association of Colorado", desc: "Pension, DROP, benefit estimates, survivor options.", url: "https://www.fppaco.org/", phone: null },
-    { name: "Agency HR — Retirement Desk", desc: "Separation paperwork, leave payouts, retiree ID.", phone: "+13035550110", display: "303-555-0110 (placeholder)" },
-    { name: "Retiree Health Benefits", desc: "Retiree medical, dental, and Medicare transition at 65.", phone: "+13035550111", display: "303-555-0111 (placeholder)" },
-    { name: "Retired Officers Association", desc: "Social events, mentorship and retiree advocacy.", phone: "+13035550112", display: "303-555-0112 (placeholder)" },
-    { name: "Medicare.gov", desc: "Enrollment windows, Parts A/B/D, supplement plans.", url: "https://www.medicare.gov/" },
-    { name: "Social Security (my Social Security)", desc: "Earnings record, WEP/GPO status, benefit estimates.", url: "https://www.ssa.gov/myaccount/" }
-  ],
-
-  retireeMentors: [
-    { name: "Ret. Sgt. Pat Delgado", years: "28 yrs · Patrol & SWAT", focus: "Pension choices, staying active", phone: "+13035550120" },
-    { name: "Ret. Det. Lee Thompson", years: "25 yrs · Investigations", focus: "Second career in investigations", phone: "+13035550121" },
-    { name: "Ret. Cmdr. Sam Ortiz", years: "31 yrs · Command staff", focus: "Identity after the badge, family", phone: "+13035550122" }
+  retirementContacts: [
+    { domain: "Pension · DROP · survivor elections", name: "FPPA (Fire & Police Pension Association of Colorado)", desc: "Benefit estimates, DROP, payout and survivor elections, disability. Mon–Fri 8:00–4:30 MT.",
+      phone: "+13037703772", display: "303-770-3772", phone2: "+18003323772", display2: "800-332-3772", url: "https://www.fppaco.org/" },
+    { domain: "457 deferred compensation", name: "Fidelity workplace consultant", desc: "Your 457 plan, withdrawals and rollovers. Education, not individual advice from the Department.",
+      url: "https://nb.fidelity.com/" },
+    { domain: "Benefits · separation · retiree health", name: "Denver Office of Human Resources (Benefits)", desc: "Separation packet, leave payout, retiree health enrollment. 201 W. Colfax Ave., 4th Floor.",
+      phone: "+17209135697", display: "720-913-5697", url: "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Office-of-Human-Resources/employee-separation" },
+    { domain: "Police retiree benefits", name: "Denver Police Retiree Benefits (City & County of Denver)", desc: "Retiree health plans and the annual open enrollment for police retirees.",
+      url: "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Work-With-Us/Denver-Police-Department-Retiree-Benefits" },
+    { domain: "Social gatherings · mentors", name: "Denver Police Retirees Association (DPRA)", desc: "Runs the every-other-month gatherings and pairs retiree mentors. Join or reach them through their website.",
+      url: "https://www.dpra.info/" },
+    { domain: "Your association", name: "Denver Police Protective Association (DPPA)", desc: "Questions about release time to attend the course.", url: "https://dppa.com/" },
+    { domain: "Medicare (at 65)", name: "Medicare.gov", desc: "Your enrollment window opens 3 months before the month you turn 65.", url: "https://www.medicare.gov/" },
+    { domain: "Social Security (other jobs)", name: "my Social Security", desc: "Check credits from work outside DPD. The WEP and GPO reductions were repealed in January 2025.", url: "https://www.ssa.gov/myaccount/" }
   ]
 };

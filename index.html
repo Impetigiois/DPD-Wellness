@@ -14,7 +14,7 @@
   <link rel="icon" href="icons/favicon.png" type="image/png">
   <link rel="preload" href="icons/logo-silver.webp" as="image" type="image/webp">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -393,40 +393,141 @@
     <section id="panel-retire" role="tabpanel" aria-labelledby="tab-retire" class="panel" hidden>
       <div class="hero hero-retire">
         <div class="hero-text">
-          <p class="eyebrow">Retirement</p>
-          <h2 class="hero-title">Your next chapter, planned well.</h2>
-          <p class="hero-sub">Countdown, checklist, events and mentors for a confident transition.</p>
+          <p class="eyebrow">Retirement Transition Program</p>
+          <h2 class="hero-title">Who you are without the badge.</h2>
+          <p class="hero-sub">For sworn members from 24 months before separation to 24 months after. Voluntary and confidential.</p>
         </div>
         <img class="hero-logo hero-logo-white" src="icons/logo-white.webp" alt="" loading="lazy">
       </div>
+
       <div class="subtabs" role="tablist" aria-label="Retirement">
-        <button role="tab" aria-selected="true" data-rsub="plan" class="subtab">My Plan</button>
+        <button role="tab" aria-selected="true" data-rsub="program" class="subtab">Program</button>
+        <button role="tab" aria-selected="false" data-rsub="plan" class="subtab">My Plan</button>
         <button role="tab" aria-selected="false" data-rsub="calendar" class="subtab">Calendar</button>
-        <button role="tab" aria-selected="false" data-rsub="connect" class="subtab">Connections</button>
-        <button role="tab" aria-selected="false" data-rsub="tips" class="subtab">Tips</button>
+        <button role="tab" aria-selected="false" data-rsub="connect" class="subtab">Contacts</button>
+        <button role="tab" aria-selected="false" data-rsub="tips" class="subtab">Learn</button>
       </div>
 
-      <div class="rsub" id="rsub-plan">
+      <!-- Program overview -->
+      <div class="rsub" id="rsub-program">
+        <div class="card path-card">
+          <h3>Your path through the program</h3>
+          <p class="muted small">The course is one week. The gatherings cover the years on either side of it.</p>
+          <div class="path" aria-hidden="true">
+            <div class="path-bar"><span class="path-course"></span><span class="path-sep"></span></div>
+            <div class="path-labels"><span>24 mo before</span><span>Separation</span><span>24 mo after</span></div>
+          </div>
+          <ul class="path-legend small">
+            <li><i class="lg lg-gather"></i>Social gathering every other month, the whole way through</li>
+            <li><i class="lg lg-course"></i>Week-long course, 12–24 months before</li>
+            <li><i class="lg lg-sep"></i>Your last day</li>
+          </ul>
+          <p class="you-are-here" id="path-you"></p>
+        </div>
+
+        <h2 class="section-title">What you get</h2>
+        <div class="grid grid-3 offer">
+          <article class="card"><span class="offer-icon" aria-hidden="true">🎓</span><h3>The week-long course</h3><p class="sub">Five days, twice a year, 25–30 seats, off department property. Psychology first, paperwork last. Spouses and partners attend Day 3.</p></article>
+          <article class="card"><span class="offer-icon" aria-hidden="true">☕</span><h3>Social gathering</h3><p class="sub">Every other month, breakfast or coffee, run by the DPRA. Pre-retirees, recent and long-retired members together. Attendance is never recorded.</p></article>
+          <article class="card"><span class="offer-icon" aria-hidden="true">🧭</span><h3>1-on-1 navigation</h3><p class="sub">A 30-minute appointment that walks your checklist and routes you to the right door: FPPA, Fidelity, Denver HR, workers' comp, legal, behavioral health. It isn't advice.</p></article>
+        </div>
+
+        <div class="card leave-with">
+          <h3>You leave the week with four things</h3>
+          <ol class="four">
+            <li><b>1</b><span>A dated personal timeline</span></li>
+            <li><b>2</b><span>A started head-to-toe injury &amp; exposure assessment</span></li>
+            <li><b>3</b><span>A structure plan for your first 90 days</span></li>
+            <li><b>4</b><span>A named person to call in each area</span></li>
+          </ol>
+          <button type="button" class="btn primary" data-rsub-go="plan">Start them now in My Plan →</button>
+        </div>
+
+        <h2 class="section-title">The week, day by day</h2>
+        <div class="accordion" id="course-days"></div>
+
+        <h2 class="section-title">Upcoming courses</h2>
+        <div class="grid grid-2" id="course-list"></div>
+
+        <h2 class="section-title">Three-year rollout</h2>
+        <div class="rollout" id="rollout"></div>
+
+        <div class="card confid">
+          <h3>🔒 Confidential, voluntary, not a nudge</h3>
+          <ul class="small">
+            <li>Nothing from the course, the 1-on-1, or the gatherings reaches IA, fitness-for-duty, the chain of command, or a personnel file.</li>
+            <li>Participation is voluntary at every stage.</li>
+            <li>The Department educates but never gives individual financial advice. Financial blocks come from FPPA, Fidelity, or outside educators.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- My Plan -->
+      <div class="rsub" id="rsub-plan" hidden>
         <div class="card">
-          <h3>Retirement Countdown</h3>
+          <h3>Separation countdown</h3>
           <form id="retire-form" class="form">
             <div class="row">
-              <label>Target retirement date<input type="date" name="date"></label>
-              <label>Years of service at retirement<input type="number" name="yos" min="0" max="45" placeholder="e.g. 25"></label>
+              <label>Planned separation date<input type="date" name="date"></label>
+              <label>Years of service at separation<input type="number" name="yos" min="0" max="45" placeholder="e.g. 25"></label>
             </div>
+            <label class="check"><input type="checkbox" name="drop"> I'm in DROP</label>
             <button class="btn primary" type="submit">Save</button>
           </form>
           <div id="retire-countdown" class="countdown" aria-live="polite"></div>
         </div>
 
-        <div class="section-head">
-          <h2 class="section-title">Readiness Checklist</h2>
-          <span class="pill" id="checklist-progress">0%</span>
+        <h2 class="section-title">Your four tools</h2>
+        <div class="accordion tools">
+          <details id="tool-timeline">
+            <summary><span class="tool-n">1</span> Dated personal timeline &amp; checklist <span class="acc-count" id="checklist-progress">0%</span></summary>
+            <div class="acc-body">
+              <p class="muted small" id="timeline-note">Set your separation date above to put real dates on each phase.</p>
+              <div class="progress"><div class="progress-bar" id="checklist-bar"></div></div>
+              <div class="phases" id="retire-checklist"></div>
+            </div>
+          </details>
+          <details id="tool-body">
+            <summary><span class="tool-n">2</span> Head-to-toe injury &amp; exposure assessment <span class="acc-count" id="body-count">0</span></summary>
+            <div class="acc-body">
+              <p class="small">Do this <strong>with your spouse</strong>. List every injury, exposure and condition, then mark whether it's in your records. <strong>Documentation you don't create while employed can't be created later.</strong> It supports workers' comp and FPPA disability documentation.</p>
+              <form id="body-form" class="form body-form">
+                <div class="row">
+                  <label>Area<select name="area"></select></label>
+                  <label>In my records?
+                    <select name="status">
+                      <option value="verified">✅ Verified in records</option>
+                      <option value="maybe">🟡 Maybe in records</option>
+                      <option value="not">🔴 Not in records</option>
+                    </select>
+                  </label>
+                </div>
+                <label>Injury, exposure or condition<input name="what" placeholder="e.g. Left knee, foot pursuit 2014; tinnitus from range" required></label>
+                <button class="btn primary" type="submit">Add</button>
+              </form>
+              <div class="body-summary" id="body-summary"></div>
+              <ul class="body-list" id="body-list"></ul>
+              <div class="btn-row"><button type="button" class="btn small" id="body-download">⬇ Download list (.txt)</button></div>
+            </div>
+          </details>
+          <details id="tool-structure">
+            <summary><span class="tool-n">3</span> First 90 days structure plan <span class="acc-count" id="structure-count">0/6</span></summary>
+            <div class="acc-body">
+              <p class="small">About 2,000 unstructured hours a year arrive at once. Officers who build a routine do well. Fill this in before your last day.</p>
+              <form id="structure-form" class="form"></form>
+            </div>
+          </details>
+          <details id="tool-people">
+            <summary><span class="tool-n">4</span> People to call, by area <span class="acc-count" id="people-count">0/9</span></summary>
+            <div class="acc-body">
+              <p class="small">One named person for each area, so you never have to wonder who to ask.</p>
+              <div class="people" id="people-list"></div>
+            </div>
+          </details>
         </div>
-        <div class="progress"><div class="progress-bar" id="checklist-bar"></div></div>
-        <div class="accordion" id="retire-checklist"></div>
       </div>
 
+      <!-- Calendar -->
       <div class="rsub" id="rsub-calendar" hidden>
         <div class="card cal-card">
           <div class="cal-head">
@@ -441,15 +542,17 @@
         <div class="grid grid-2" id="cal-list"></div>
       </div>
 
+      <!-- Contacts -->
       <div class="rsub" id="rsub-connect" hidden>
-        <h2 class="section-title">Benefits &amp; Resources</h2>
+        <div class="card nav-appt">
+          <h3>🧭 Book your 1-on-1 navigation appointment</h3>
+          <p class="sub" id="nav-appt-text"></p>
+        </div>
+        <h2 class="section-title">Who handles what</h2>
         <div class="grid grid-2" id="connect-list"></div>
-        <h2 class="section-title">Retiree Mentors</h2>
-        <p class="muted">Retirees who volunteer to talk through the transition. Reach out — they asked to hear from you.</p>
-        <div class="grid grid-2" id="mentor-list"></div>
-        <h2 class="section-title">Mental Health Still Applies</h2>
+        <h2 class="section-title">Still here for you</h2>
         <div class="card">
-          <p>Retirement is one of the highest-risk transitions in a law-enforcement career. Copline, Peer Support, and our counseling partners serve retirees too.</p>
+          <p>The two years after separation are a real risk period. Peer support, our counseling partners, Copline and 988 all serve retirees.</p>
           <div class="btn-row">
             <a class="btn primary" href="tel:+18002675463">Call Copline</a>
             <a class="btn" href="tel:988">Call 988</a>
@@ -458,6 +561,7 @@
         </div>
       </div>
 
+      <!-- Learn -->
       <div class="rsub" id="rsub-tips" hidden>
         <div class="accordion" id="retire-tips"></div>
       </div>
@@ -547,13 +651,14 @@
     <img src="icons/logo-navy.webp" alt="" width="72" height="72" loading="lazy">
     <p><strong>DPD Wellness</strong><br>Confidential · Your data stays on this device</p>
     <p class="small">In crisis? Call or text <a href="tel:988">988</a> · Copline <a href="tel:+18002675463">1-800-267-5463</a></p>
+    <p class="small muted">Version 5</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
-  <script src="data.js"></script>
-  <script src="pillars.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=5"></script>
+  <script src="data.js?v=5"></script>
+  <script src="pillars.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -378,12 +378,11 @@
   function mountVideo(vid, el) {
     const yt = vid.url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/), vm = vid.url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     const tall = /shorts\//.test(vid.url);
-    const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1` : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=1` : null;
-    el.innerHTML = `<button type="button" class="pt-video-btn"><span class="play" aria-hidden="true">▶</span><span><strong>Watch</strong><small>${esc(vid.title || "Video")}${tall ? " · 1 min" : ""}</small></span></button>`;
-    el.querySelector("button").addEventListener("click", () => {
-      if (!embed) return window.open(vid.url, "_blank", "noopener");
-      el.innerHTML = `<div class="video-wrap${tall ? " tall" : ""}"><iframe src="${esc(embed)}" title="${esc(vid.title || "Video")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-    });
+    const embed = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&playsinline=1&modestbranding=1` : vm ? `https://player.vimeo.com/video/${vm[1]}?autoplay=0` : null;
+    // Never autoplays: the player shows its own play button and starts only when tapped.
+    el.innerHTML = embed
+      ? `<div class="video-wrap${tall ? " tall" : ""}"><iframe src="${esc(embed)}" title="${esc(vid.title || "Video")}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="video-cap small">▶ Tap to play · ${esc(vid.title || "Video")}</p>`
+      : `<a class="btn" href="${esc(vid.url)}" target="_blank" rel="noopener">▶ Watch: ${esc(vid.title || "Video")}</a>`;
   }
   if (C.lowPointVideo && C.lowPointVideo.url) {
     $("#lowpoint-video").hidden = false;
@@ -397,6 +396,13 @@
     const first = (p.name || "").trim().split(/\s+/)[0];
     $("#home-greeting").textContent = `${h < 5 ? "Stay safe tonight" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Stay safe tonight"}${first ? ", " + first : ""}.`;
 
+    if (C.featuredVideo && C.featuredVideo.url) {
+      $("#featured-video").hidden = false;
+      mountVideo(C.featuredVideo, $("#featured-video .featured"));
+    }
+    $("#quick-links").innerHTML = (C.quickLinks || []).map((l) => `
+      <a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="tile-icon" aria-hidden="true">${esc(l.icon || "🔗")}</span><span><strong>${esc(l.name)}</strong><small>${esc(l.detail || "")}</small></span><span class="tile-go" aria-hidden="true">↗</span></a>`).join("");
+
     const P = window.PILLARS || [];
     if (!P.length) { $("#pillar-today").hidden = true; return; }
     const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
@@ -407,10 +413,6 @@
     $("#pt-next").textContent = P[(idx + 1) % P.length].name;
     const vid = (pl.videos || []).length ? pl.videos[round % pl.videos.length] : null;
     if (vid) mountVideo(vid, $("#pt-video"));
-    if (C.featuredVideo && C.featuredVideo.url) {
-      $("#featured-video").hidden = false;
-      mountVideo(C.featuredVideo, $("#featured-video .featured"));
-    }
     if (navigator.share) {
       const sb = $("#pt-share"); sb.hidden = false;
       sb.addEventListener("click", () => navigator.share({ title: `${pl.name}: ${C.agencyName}`, text: `${pl.name}: ${msg}` }).catch(() => {}));
@@ -420,8 +422,6 @@
         <summary><span class="pl-icon" aria-hidden="true">${x.icon}</span><span class="pl-name">${esc(x.name)}</span>${i === idx ? `<span class="pl-today">Today</span>` : ""}</summary>
         <div class="pl-body"><p>${esc(x.blurb)}</p><ul>${x.messages.slice(0, 3).map((m) => `<li>${esc(m)}</li>`).join("")}</ul></div>
       </details>`).join("");
-    $("#quick-links").innerHTML = (C.quickLinks || []).map((l) => `
-      <a class="tile" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="tile-icon" aria-hidden="true">${esc(l.icon || "🔗")}</span><span><strong>${esc(l.name)}</strong><small>${esc(l.detail || "")}</small></span><span class="tile-go" aria-hidden="true">↗</span></a>`).join("");
   })();
 
   renderLog();
@@ -664,6 +664,7 @@
   }
   function occurrencesInMonth(ev, year, month) {
     if (ev.date) { const [y, m, d] = ev.date.split("-").map(Number); return y === year && m - 1 === month ? [new Date(y, m - 1, d)] : []; }
+    if (ev.recur.months && !ev.recur.months.includes(month + 1)) return [];
     const d = nthWeekday(year, month, ev.recur.nth, ev.recur.weekday);
     return d.getMonth() === month ? [d] : [];
   }
@@ -728,14 +729,212 @@
   const community = upcoming(C.communityEvents, 2);
   $("#community-list").innerHTML = community.length ? community.map(eventCard).join("") : `<p class="muted">No upcoming events.</p>`;
 
+  /* ---------------- Retirement: shared helpers ---------------- */
+  const R = C.retirementProgram || { courses: [], navigation: {} };
+  const sepDate = () => { const r = store.get("retire", {}); if (!r.date) return null; const [y, m, d] = r.date.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addMonths = (d, n) => { const x = new Date(d); x.setMonth(x.getMonth() + n); return x; };
+  const monthsFromSep = () => { const s = sepDate(); if (!s) return null; return (Date.now() - s.getTime()) / (30.44 * 864e5); };
+  const fmtMY = (d) => d.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+  $$("[data-rsub-go]").forEach((b) => b.addEventListener("click", () => {
+    $(`[data-rsub="${b.dataset.rsubGo}"]`).click(); $("#panel-retire").scrollIntoView({ behavior: "smooth" });
+  }));
+  const courseEvents = () => (R.courses || []).filter((c) => c.start).map((c) => {
+    const [y, m, d] = c.start.split("-").map(Number), [y2, m2, d2] = (c.end || c.start).split("-").map(Number);
+    return { title: c.title, icon: "🎓", location: c.location || "", desc: "Retirement Transition Program week-long course. Spouses and partners attend Day 3.",
+      startDt: new Date(y, m - 1, d, 8, 0), endDt: new Date(y2, m2 - 1, d2, 16, 30), src: "k" };
+  });
+
+  /* ---------------- Retirement: Program overview ---------------- */
+  $("#course-days").innerHTML = (window.COURSE_DAYS || []).map((d, i) => `
+    <details ${i === 0 ? "open" : ""}><summary><span class="day-tag">${esc(d.day)}</span> ${esc(d.title)}${d.spouse && /attend/.test(d.spouse) ? ` <span class="pill-spouse">Spouses</span>` : ""}</summary>
+      <div class="acc-body"><ul>${d.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>${d.spouse ? `<p class="small muted">👥 ${esc(d.spouse)}</p>` : ""}</div></details>`).join("");
+
+  function renderCourses() {
+    const evs = courseEvents();
+    $("#course-list").innerHTML = (R.courses || []).map((c) => {
+      const ev = evs.find((e) => e.title === c.title);
+      if (ev) return eventCard(ev);
+      return `<article class="card"><h3>🎓 ${esc(c.title)}</h3><p class="sub">${esc(c.note || "Dates to be announced")} · ${esc(c.location || "")}</p><p class="small muted">5 days · 25–30 seats · ask your association about release time.</p></article>`;
+    }).join("") || `<p class="muted">Course dates will be posted here.</p>`;
+  }
+
+  function myCohort() {
+    const r = store.get("retire", {}), mfs = monthsFromSep(), yos = Number(r.yos) || 0;
+    if (r.drop || (mfs !== null && mfs >= -24 && mfs < 0)) return 2027;
+    const now = yos && mfs !== null ? yos + mfs / 12 : yos; // years of service today
+    if (now >= 15) return 2028;
+    if (now >= 5) return 2029;
+    return null;
+  }
+  function renderRollout() {
+    const mine = myCohort();
+    $("#rollout").innerHTML = (window.ROLLOUT || []).map((c) => `
+      <div class="roll${c.year === mine ? " mine" : ""}">
+        <span class="roll-year">${c.year}</span>
+        <div><strong>${esc(c.who)}</strong><p class="small">${esc(c.need)}</p><span class="chip">${esc(c.length)}</span>${c.year === mine ? ` <span class="chip mine-chip">Your cohort</span>` : ""}</div>
+      </div>`).join("");
+  }
+
+  function renderPath() {
+    const mfs = monthsFromSep(), el = $("#path-you"), bar = $(".path-bar");
+    const old = bar.querySelector(".path-marker"); if (old) old.remove();
+    if (mfs === null) { el.innerHTML = `Set your separation date in <button type="button" class="linkish" data-rsub-go2="plan">My Plan</button> to see where you are.`; return; }
+    const pos = Math.max(0, Math.min(100, ((mfs + 24) / 48) * 100));
+    bar.insertAdjacentHTML("beforeend", `<span class="path-marker" style="left:${pos}%"></span>`);
+    const m = Math.round(Math.abs(mfs));
+    el.textContent = mfs < -24 ? `You're more than 2 years out (${m} months). Start any time, and come to a gathering.`
+      : mfs < 0 ? `📍 You are here: ${m} month${m === 1 ? "" : "s"} before separation.`
+      : mfs <= 24 ? `📍 You are here: ${m} month${m === 1 ? "" : "s"} after separation. The gatherings are still for you.`
+      : `You're past the 24-month window, and still welcome at every gathering. Bring someone newer.`;
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-rsub-go2]"); if (b) $(`[data-rsub="${b.dataset.rsubGo2}"]`).click(); });
+
+  /* ---------------- Retirement: My Plan — countdown ---------------- */
+  const rf = $("#retire-form");
+  const rdata = store.get("retire", {});
+  if (rdata.date) rf.date.value = rdata.date;
+  if (rdata.yos) rf.yos.value = rdata.yos;
+  rf.drop.checked = !!rdata.drop;
+  function renderCountdown() {
+    const el = $("#retire-countdown"), r = store.get("retire", {}), s = sepDate();
+    if (!s) { el.innerHTML = `<p class="msg">Set your planned separation date to date your timeline and find your cohort.</p>`; return; }
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const days = Math.round((s - now) / 864e5);
+    if (days < 0) {
+      const ago = Math.abs(days), mo = Math.floor(ago / 30.44);
+      el.innerHTML = `<div class="stat"><b>${ago.toLocaleString()}</b><span>Days since</span></div><div class="stat"><b>${mo}</b><span>Months</span></div>
+        <p class="msg">${mo < 24 ? "You're in the two years after. It's a real risk period. Keep your structure, keep coming to gatherings, and call someone when the crash comes." : "Thank you for your service."}${r.yos ? ` · ${esc(r.yos)} years of service` : ""}</p>`;
+      return;
+    }
+    const months = Math.floor(days / 30.44), shifts = Math.round(Math.floor(days / 7) * 4 * 0.88);
+    el.innerHTML = `
+      <div class="stat"><b>${days.toLocaleString()}</b><span>Days</span></div>
+      <div class="stat"><b>${months}</b><span>Months</span></div>
+      <div class="stat"><b>~${shifts.toLocaleString()}</b><span>Shifts left</span></div>
+      <p class="msg">${months < 6 ? "Final 6 months: separation packet, retiree health without a gap, records, LEOSA." : months < 12 ? "12–6 months out: take the course, verify your documentation, make FPPA elections with your spouse." : months < 24 ? "24–12 months out: join the program, get your FPPA estimate, start your head-to-toe assessment." : "More than 2 years out: come to a gathering and start building a life outside the badge."}${r.yos ? ` · ${esc(r.yos)} years of service` : ""}${r.drop ? " · DROP" : ""}</p>`;
+  }
+  rf.addEventListener("submit", (e) => {
+    e.preventDefault();
+    store.set("retire", { date: rf.date.value, yos: rf.yos.value, drop: rf.drop.checked });
+    renderRetire(); toast("Plan saved on this device");
+  });
+
+  /* ---------------- Retirement: Tool 1 — dated timeline ---------------- */
+  function renderChecklist() {
+    const done = store.get("checklist", {}), s = sepDate(), mfs = monthsFromSep();
+    const P = window.RETIRE_PHASES || [];
+    const all = P.flatMap((p) => p.items);
+    const count = all.filter(([id]) => done[id]).length, pct = all.length ? Math.round((count / all.length) * 100) : 0;
+    $("#checklist-progress").textContent = `${count}/${all.length}`;
+    $("#checklist-bar").style.width = pct + "%";
+    $("#timeline-note").textContent = s ? `Dated from your separation date, ${s.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}.` : "Set your separation date above to put real dates on each phase.";
+    const open = $$("#retire-checklist details").map((d) => d.open);
+    $("#retire-checklist").innerHTML = P.map((p, i) => {
+      const n = p.items.filter(([id]) => done[id]).length;
+      const cur = mfs !== null && mfs >= p.from && mfs < p.to;
+      const past = mfs !== null && mfs >= p.to;
+      const range = s ? `${fmtMY(addMonths(s, p.from))} – ${fmtMY(addMonths(s, p.to))}` : "";
+      const isOpen = open.length ? open[i] : (cur || (mfs === null && i === 0));
+      return `<details class="phase${cur ? " current" : ""}${past ? " past" : ""}" ${isOpen ? "open" : ""}>
+        <summary><span>${esc(p.label)}${range ? `<small class="phase-range">${esc(range)}</small>` : ""}</span>${cur ? `<span class="now-chip">Now</span>` : ""}<span class="acc-count">${n}/${p.items.length}</span></summary>
+        <div class="acc-body">${p.items.map(([id, t]) => `
+          <label class="check-item${done[id] ? " done" : ""}"><input type="checkbox" data-check="${id}" ${done[id] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}
+        </div></details>`;
+    }).join("");
+  }
+  $("#retire-checklist").addEventListener("change", (e) => {
+    const id = e.target.dataset.check; if (!id) return;
+    const done = store.get("checklist", {}); done[id] = e.target.checked; store.set("checklist", done); renderChecklist();
+  });
+
+  /* ---------------- Retirement: Tool 2 — head-to-toe assessment ---------------- */
+  const bf = $("#body-form");
+  bf.area.innerHTML = (window.BODY_AREAS || []).map((a) => `<option>${esc(a)}</option>`).join("");
+  const STATUS = { verified: "✅ Verified in records", maybe: "🟡 Maybe in records", not: "🔴 Not in records" };
+  function renderBody() {
+    const list = store.get("body", []);
+    $("#body-count").textContent = list.length;
+    const c = { verified: 0, maybe: 0, not: 0 }; list.forEach((b) => c[b.status]++);
+    $("#body-summary").innerHTML = list.length ? `<span class="bs v">✅ ${c.verified}</span><span class="bs m">🟡 ${c.maybe}</span><span class="bs n">🔴 ${c.not}</span>${c.not + c.maybe ? `<p class="small">Get the 🟡 and 🔴 items documented <strong>before</strong> your last day.</p>` : ""}` : "";
+    $("#body-list").innerHTML = list.map((b) => `
+      <li class="body-item s-${b.status}">
+        <div><small>${esc(b.area)}</small><strong>${esc(b.what)}</strong></div>
+        <select data-body-status="${b.id}" aria-label="Records status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === b.status ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <button type="button" class="icon-btn" data-body-del="${b.id}" aria-label="Remove">✕</button>
+      </li>`).join("") || `<li class="muted small">Nothing added yet. Start at the top of your head and work down.</li>`;
+    $("#body-download").disabled = !list.length;
+  }
+  bf.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const what = bf.what.value.trim(); if (!what) return;
+    const list = store.get("body", []);
+    list.push({ id: Date.now().toString(36), area: bf.area.value, status: bf.status.value, what });
+    store.set("body", list); bf.what.value = ""; renderBody(); toast("Added");
+  });
+  $("#body-list").addEventListener("change", (e) => {
+    const id = e.target.dataset.bodyStatus; if (!id) return;
+    const list = store.get("body", []); const b = list.find((x) => x.id === id); if (b) b.status = e.target.value;
+    store.set("body", list); renderBody();
+  });
+  $("#body-list").addEventListener("click", (e) => {
+    const id = e.target.closest("[data-body-del]")?.dataset.bodyDel; if (!id) return;
+    store.set("body", store.get("body", []).filter((x) => x.id !== id)); renderBody();
+  });
+  $("#body-download").addEventListener("click", () => {
+    const list = store.get("body", []);
+    const lines = ["HEAD-TO-TOE INJURY & EXPOSURE SELF-ASSESSMENT", `Prepared ${new Date().toLocaleDateString()}`, ""];
+    (window.BODY_AREAS || []).forEach((a) => {
+      const items = list.filter((b) => b.area === a); if (!items.length) return;
+      lines.push(a.toUpperCase()); items.forEach((b) => lines.push(`  - ${b.what}  [${STATUS[b.status].replace(/^\S+\s/, "")}]`)); lines.push("");
+    });
+    lines.push("Items not verified in records should be documented while still employed.");
+    download("head-to-toe-assessment.txt", lines.join("\r\n"), "text/plain;charset=utf-8");
+  });
+
+  /* ---------------- Retirement: Tool 3 — 90-day structure ---------------- */
+  const sf = $("#structure-form");
+  sf.innerHTML = (window.STRUCTURE_FIELDS || []).map((f) => `<label>${esc(f.label)}<input name="${f.id}" placeholder="${esc(f.ph)}" autocomplete="off"></label>`).join("");
+  const sdata = store.get("structure", {});
+  (window.STRUCTURE_FIELDS || []).forEach((f) => { sf[f.id].value = sdata[f.id] || ""; });
+  const structCount = () => { const d = store.get("structure", {}); $("#structure-count").textContent = `${(window.STRUCTURE_FIELDS || []).filter((f) => (d[f.id] || "").trim()).length}/${(window.STRUCTURE_FIELDS || []).length}`; };
+  sf.addEventListener("input", (e) => { const d = store.get("structure", {}); d[e.target.name] = e.target.value; store.set("structure", d); structCount(); });
+  sf.addEventListener("submit", (e) => e.preventDefault());
+
+  /* ---------------- Retirement: Tool 4 — people to call ---------------- */
+  const doms = window.CALL_DOMAINS || [];
+  const telOf = (ph) => (ph || "").replace(/[^\d+]/g, "");
+  const callLink = (x, p) => telOf(p.phone).length >= 7 ? `<a class="btn call small" href="tel:${esc(telOf(p.phone))}" aria-label="Call ${esc(p.name || x.label)}">📞</a>` : `<span class="pr-gap"></span>`;
+  function peopleCount() { const d = store.get("people", {}); $("#people-count").textContent = `${doms.filter((x) => (d[x.id]?.name || "").trim()).length}/${doms.length}`; }
+  function renderPeople() {
+    const d = store.get("people", {});
+    $("#people-list").innerHTML = doms.map((x) => {
+      const p = d[x.id] || {};
+      return `<div class="person-row" data-row="${x.id}">
+        <div class="pr-label"><strong>${esc(x.label)}</strong><small>${esc(x.hint)}</small></div>
+        <input data-person="${x.id}" data-f="name" placeholder="Name" value="${esc(p.name || "")}" aria-label="${esc(x.label)} name" autocomplete="off">
+        <input data-person="${x.id}" data-f="phone" type="tel" placeholder="Phone" value="${esc(p.phone || "")}" aria-label="${esc(x.label)} phone" autocomplete="off">
+        <span class="pr-call">${callLink(x, p)}</span>
+      </div>`;
+    }).join("");
+    peopleCount();
+  }
+  // Save as you type; only the row's call button is redrawn so focus is never lost.
+  $("#people-list").addEventListener("input", (e) => {
+    const id = e.target.dataset.person; if (!id) return;
+    const d = store.get("people", {}); d[id] = { ...(d[id] || {}), [e.target.dataset.f]: e.target.value.trim() };
+    store.set("people", d); peopleCount();
+    $(`[data-row="${id}"] .pr-call`).innerHTML = callLink(doms.find((x) => x.id === id), d[id]);
+  });
+
   /* ---------------- Retirement: calendar ---------------- */
   let calMonth = new Date(); calMonth.setDate(1);
   let calSelected = null;
   function monthEvents(y, m) {
-    const evs = [...C.retirementEvents.map((e) => ({ ...e, src: "r" }))];
+    const evs = [...(C.retirementEvents || []).map((e) => ({ ...e, src: "r" }))];
     if ($("#cal-include-community").checked) evs.push(...C.communityEvents.map((e) => ({ ...e, src: "c" })));
     const out = [];
     evs.forEach((ev) => occurrencesInMonth(ev, y, m).forEach((d) => out.push({ ...ev, startDt: withTime(d, ev.start), endDt: withTime(d, ev.end) })));
+    courseEvents().forEach((ev) => { if (ev.startDt.getFullYear() === y && ev.startDt.getMonth() === m) out.push(ev); });
     return out.sort((a, b) => a.startDt - b.startDt);
   }
   function renderCalendar() {
@@ -757,7 +956,7 @@
     $("#cal-grid").innerHTML = html;
     const shown = calSelected ? evs.filter((e) => e.startDt.toDateString() === calSelected) : evs;
     $("#cal-list-title").textContent = calSelected ? `Events on ${new Date(calSelected).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}` : `Events in ${calMonth.toLocaleDateString(undefined, { month: "long" })}`;
-    $("#cal-list").innerHTML = shown.length ? shown.map(eventCard).join("") : `<p class="muted">No events${calSelected ? " this day" : ""}.</p>`;
+    $("#cal-list").innerHTML = shown.length ? shown.map(eventCard).join("") : `<p class="muted">No events${calSelected ? " this day" : " this month. Gatherings are every other month"}.</p>`;
   }
   $("#cal-prev").addEventListener("click", () => { calMonth.setMonth(calMonth.getMonth() - 1); calSelected = null; renderCalendar(); });
   $("#cal-next").addEventListener("click", () => { calMonth.setMonth(calMonth.getMonth() + 1); calSelected = null; renderCalendar(); });
@@ -766,82 +965,26 @@
     const b = e.target.closest("[data-day]"); if (!b) return;
     calSelected = calSelected === b.dataset.day ? null : b.dataset.day; renderCalendar();
   });
-  renderCalendar();
 
-  /* ---------------- Retirement: countdown & checklist ---------------- */
-  const rf = $("#retire-form");
-  const rdata = store.get("retire", {});
-  if (rdata.date) rf.date.value = rdata.date;
-  if (rdata.yos) rf.yos.value = rdata.yos;
-  function renderCountdown() {
-    const el = $("#retire-countdown");
-    const r = store.get("retire", {});
-    if (!r.date) { el.innerHTML = `<p class="msg">Set your target date to start your countdown.</p>`; return; }
-    const [y, m, d] = r.date.split("-").map(Number);
-    const target = new Date(y, m - 1, d), now = new Date(); now.setHours(0, 0, 0, 0);
-    const days = Math.round((target - now) / 864e5);
-    if (days < 0) { el.innerHTML = `<p class="msg">🎉 Retired ${Math.abs(days).toLocaleString()} days ago. Thank you for your service${r.yos ? ` — all ${esc(r.yos)} years of it` : ""}.</p>`; return; }
-    const months = Math.floor(days / 30.44);
-    const weeks = Math.floor(days / 7);
-    // approx working shifts remaining (4 x 10s)
-    const shifts = Math.round(weeks * 4 * 0.88);
-    el.innerHTML = `
-      <div class="stat"><b>${days.toLocaleString()}</b><span>Days</span></div>
-      <div class="stat"><b>${months}</b><span>Months</span></div>
-      <div class="stat"><b>~${shifts.toLocaleString()}</b><span>Shifts left</span></div>
-      <p class="msg">${days <= 90 ? "Final 90 days — focus on paperwork, credentials and your transition plan." : days <= 365 ? "Inside 12 months — lock in pension and health decisions." : days <= 1095 ? "2–3 years out — the best time to plan finances and your next mission." : "You have time — build habits and savings now."}${r.yos ? ` · ${esc(r.yos)} years of service` : ""}</p>`;
-  }
-  rf.addEventListener("submit", (e) => {
-    e.preventDefault();
-    store.set("retire", { date: rf.date.value, yos: rf.yos.value });
-    renderCountdown(); toast("Retirement plan saved");
-  });
-  renderCountdown();
-
-  function renderChecklist() {
-    const done = store.get("checklist", {});
-    const all = window.RETIRE_CHECKLIST.flatMap((s) => s.items);
-    const count = all.filter(([id]) => done[id]).length;
-    const pct = Math.round((count / all.length) * 100);
-    $("#checklist-progress").textContent = `${count}/${all.length} · ${pct}%`;
-    $("#checklist-bar").style.width = pct + "%";
-    const open = $$("#retire-checklist details").map((d) => d.open);
-    $("#retire-checklist").innerHTML = window.RETIRE_CHECKLIST.map((s, i) => {
-      const n = s.items.filter(([id]) => done[id]).length;
-      return `<details ${open[i] ?? i === 0 ? "open" : ""}>
-        <summary>${esc(s.stage)} <span class="acc-count">${n}/${s.items.length}</span></summary>
-        <div class="acc-body">${s.items.map(([id, t]) => `
-          <label class="check-item${done[id] ? " done" : ""}"><input type="checkbox" data-check="${id}" ${done[id] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}
-        </div></details>`;
-    }).join("");
-  }
-  $("#retire-checklist").addEventListener("change", (e) => {
-    const id = e.target.dataset.check; if (!id) return;
-    const done = store.get("checklist", {}); done[id] = e.target.checked; store.set("checklist", done); renderChecklist();
-  });
-  renderChecklist();
-
-  /* ---------------- Retirement: connections & tips ---------------- */
-  $("#connect-list").innerHTML = C.retirementConnections.map((c) => `
+  /* ---------------- Retirement: contacts & learn ---------------- */
+  const nav = R.navigation || {};
+  $("#nav-appt-text").innerHTML = `30 minutes. It walks your checklist and routes you to the right door. It isn't advice. ${nav.phone || nav.email
+    ? `Contact <strong>${esc(nav.name || "the program")}</strong>: ${nav.phone ? `<a href="tel:${esc(nav.phone.replace(/[^\d+]/g, ""))}">${esc(nav.phone)}</a>` : ""}${nav.phone && nav.email ? " · " : ""}${nav.email ? `<a href="mailto:${esc(nav.email)}">${esc(nav.email)}</a>` : ""}.`
+    : `Book it with the <strong>${esc(nav.name || "Retirement Transition Program")}</strong> before you leave the course. Contact details will be posted here.`}`;
+  $("#connect-list").innerHTML = (C.retirementContacts || []).map((c) => `
     <article class="card contact">
-      <div><h3>${esc(c.name)}</h3><p class="sub">${esc(c.desc)}</p></div>
+      <div><span class="domain">${esc(c.domain)}</span><h3>${esc(c.name)}</h3><p class="sub">${esc(c.desc)}</p></div>
       <div class="btn-row">
         ${c.phone ? `<a class="btn call small" href="tel:${esc(c.phone)}">📞 ${esc(c.display)}</a>` : ""}
+        ${c.phone2 ? `<a class="btn small" href="tel:${esc(c.phone2)}">📞 ${esc(c.display2)}</a>` : ""}
         ${c.url ? `<a class="btn small" href="${esc(c.url)}" target="_blank" rel="noopener">Website ↗</a>` : ""}
       </div>
     </article>`).join("");
-  $("#mentor-list").innerHTML = C.retireeMentors.map((p) => `
-    <article class="card contact">
-      <div class="contact-top">
-        <div class="avatar" aria-hidden="true">${esc(initials(p.name))}</div>
-        <div><h3>${esc(p.name)}</h3><p class="sub">${esc(p.years)}<br>Ask me about: ${esc(p.focus)}</p></div>
-      </div>
-      <div class="btn-row">
-        <a class="btn call" href="tel:${esc(p.phone)}">📞 Call</a>
-        <a class="btn" href="${esc(smsHref(p.phone))}">💬 Text</a>
-      </div>
-    </article>`).join("");
-  $("#retire-tips").innerHTML = window.RETIRE_TIPS.map((t, i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(t.t)}</summary><div class="acc-body">${t.b}</div></details>`).join("");
+  $("#retire-tips").innerHTML = (window.RETIRE_LEARN || []).map((t, i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(t.t)}</summary><div class="acc-body">${t.b}</div></details>`).join("") +
+    `<p class="small muted learn-note">Education, not advice. The Department never gives individual financial advice. Talk to FPPA, Fidelity, or a qualified professional about your own situation.</p>`;
+
+  function renderRetire() { renderPath(); renderRollout(); renderCountdown(); renderChecklist(); renderCalendar(); }
+  renderCourses(); renderBody(); structCount(); renderPeople(); renderRetire();
 
   /* ---------------- Box breathing ---------------- */
   const PHASES = [
@@ -897,6 +1040,10 @@
 
   /* ---------------- Service worker ---------------- */
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // When a new version takes over, reload once so the page and scripts match.
+    let reloaded = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}));
   }
 })();

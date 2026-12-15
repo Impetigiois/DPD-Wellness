@@ -12,7 +12,7 @@ A mobile-first Progressive Web App for law-enforcement wellness. It is plain HTM
 | Points | **My Week**: one-tap activity tracker (pick a type, tap minutes), weekly goal ring and streak, "Send my week for credit". **Import from your watch** (.gpx/.tcx from Garmin, Strava, etc.). Detailed form for checkups/labs/races, local log, CSV export |
 | Train | Workout plan generator (5 goals × 2–5 days × 3 equipment types) and a shift-work nutrition generator (calories, macros, and a meal timeline per shift) |
 | Community | Monthly event cards with "Add to Calendar" `.ics` downloads |
-| Retire | Countdown, a 32-item readiness checklist by timeline, a monthly event calendar, connections and retiree mentors, and tips on finances, health, identity, family, second career and LEOSA |
+| Retire | Retirement Transition Program for sworn members (24 months before to 24 months after separation). **Program:** the path, the week-long course day by day, course dates, the 2027–2029 rollout and the confidentiality statement. **My Plan:** countdown plus the four tools: a dated timeline checklist, a head-to-toe injury and exposure assessment, a 90-day structure plan, and people to call. **Calendar:** DPRA gatherings and courses. **Contacts:** FPPA, Fidelity, Denver OHR, DPRA, DPPA. **Learn.** |
 | Toolkit | Animated box-breathing timer and tactical cards (driveway transition, graveyard sleep, role vs. identity) |
 
 ## Customize
@@ -22,11 +22,12 @@ Everything else is in `config.js`:
 - `wellnessEmail`: where Points submissions go
 - `weeklyGoalMinutes` / `weeklyGoalDays`: default weekly goal (officers can change their own)
 - `quickLinks`: Home tab links (replace the Axon link with your agency's Evidence.com address)
-- `peerSupport`, `retireeMentors`, `retirementConnections`: **these are placeholders (555 numbers). Replace them.**
+- `peerSupport`: **placeholders (555 numbers). Replace them.**
+- `retirementProgram`: course dates (`start`/`end` as YYYY-MM-DD) and the navigation-appointment contact. `retirementContacts`: the Contacts list.
 - `counseling`, `healthPlans`, `crisisLines`: verified December 2026. Re-check every year.
-- `communityEvents`, `retirementEvents`: recurring rules (for example, "3rd Saturday") keep the calendar current with no upkeep. One-time events can use `date: "YYYY-MM-DD"`.
+- `communityEvents`, `retirementEvents`: recurring rules (for example, "3rd Saturday", optionally limited with `months: [1,3,5]`) keep the calendar current with no upkeep. One-time events can use `date: "YYYY-MM-DD"`.
 
-After any change, bump `CACHE_VERSION` in `sw.js` so installed copies update.
+After any change, bump `CACHE_VERSION` and `V` in `sw.js` and the `?v=` numbers in `index.html`. The service worker is network-first, so online users always get the latest files.
 
 ## Deploy to GitHub Pages
 1. Create a repository and push these files to the root of `main`.

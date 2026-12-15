@@ -1,13 +1,21 @@
-/* DPD Wellness service worker — bump CACHE_VERSION after any change */
-const CACHE_VERSION = "dpdw-v4";
+/* DPD Wellness service worker.
+   Network-first for everything on this site, so an update on GitHub Pages
+   shows up on the next open. The cache is only a fallback for offline use.
+   Bump CACHE_VERSION (and ?v= in index.html) after any change. */
+const CACHE_VERSION = "dpdw-v5";
+const V = "?v=5";
 const ASSETS = [
-  "./", "./index.html", "./styles.css", "./config.js", "./data.js", "./pillars.js", "./app.js", "./manifest.json",
+  "./", "./index.html", "./manifest.json",
+  "./styles.css" + V, "./config.js" + V, "./data.js" + V, "./pillars.js" + V, "./app.js" + V,
   "./icons/favicon.png", "./icons/icon-maskable-512.png",
   "./icons/logo-silver.webp", "./icons/logo-navy.webp", "./icons/logo-white.webp", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: "reload" skips the browser's HTTP cache so we never store a stale copy.
+  e.waitUntil(caches.open(CACHE_VERSION)
+    .then((c) => Promise.all(ASSETS.map((u) => fetch(new Request(u, { cache: "reload" })).then((r) => r.ok && c.put(u, r)).catch(() => {}))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -17,18 +25,13 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Network-first for the page & config (fresh content when online), cache-first for everything else.
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  const networkFirst = req.mode === "navigate" || req.url.endsWith("config.js");
-  if (networkFirst) {
-    e.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
-    );
-  } else {
-    e.respondWith(caches.match(req).then((r) => r || fetch(req)));
-  }
+  e.respondWith(
+    fetch(req, { cache: "no-cache" }).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req).then((r) => r || (req.mode === "navigate" ? caches.match("./index.html") : undefined)))
+  );
 });

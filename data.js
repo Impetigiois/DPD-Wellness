@@ -54,104 +54,104 @@ window.RUNS = {
   long:      { name: "Long Run",             rows: [["Long easy run (add 5 min/week, cap +10%)", "45–75 min", "—"], ["Mobility: calves, hips, T-spine", "10 min", "—"]] }
 };
 
-/* ---------------- Retirement checklist ---------------- */
-window.RETIRE_CHECKLIST = [
-  { stage: "5+ Years Out", items: [
-    ["r5-1", "Request an official pension benefit estimate (FPPA / plan administrator)"],
-    ["r5-2", "Max out 457(b) deferred comp; use catch-up contributions after 50"],
-    ["r5-3", "Build an emergency fund of 6–12 months of expenses"],
-    ["r5-4", "Pay down high-interest debt; plan to retire mortgage or car loans"],
-    ["r5-5", "Check your Social Security record & WEP/GPO impact at ssa.gov"],
-    ["r5-6", "Start a hobby, certification or degree you can carry past the badge"],
-    ["r5-7", "Annual physical + baseline cardiac and cancer screenings"]
+/* ---------------- Retirement Transition Program ----------------
+   Content follows the DPD Retirement Transition Program plan.
+   Phases are measured in months from the separation date. */
+window.RETIRE_PHASES = [
+  { id: "b24", label: "24–12 months before", from: -24, to: -12, items: [
+    ["b24-1", "Join the Retirement Transition Program (voluntary) and come to a DPRA social gathering"],
+    ["b24-2", "Request your FPPA benefit estimate; learn your DROP options and deadlines"],
+    ["b24-3", "Meet a Fidelity workplace consultant about your 457 plan"],
+    ["b24-4", "Start your head-to-toe injury & exposure self-assessment, with your spouse"],
+    ["b24-5", "Talk at home: time, money, roles, and where you'll live"],
+    ["b24-6", "Price retiree health coverage for every year between separation and Medicare at 65"],
+    ["b24-7", "Get your annual physical and screenings while on active coverage"]
   ]},
-  { stage: "2–3 Years Out", items: [
-    ["r2-1", "Meet a fee-only fiduciary financial planner (not commission-based)"],
-    ["r2-2", "Understand DROP eligibility, deadlines and lump-sum options"],
-    ["r2-3", "Compare retiree health options & costs through age 65"],
-    ["r2-4", "Practice living on your projected retirement income for 6 months"],
-    ["r2-5", "Talk with your spouse/partner about expectations: time, money, location"],
-    ["r2-6", "Explore second-career interests; informational interviews with retirees"],
-    ["r2-7", "Get any service-connected injuries documented and evaluated"]
+  { id: "b12", label: "12–6 months before", from: -12, to: -6, items: [
+    ["b12-1", "Attend the week-long course (spouse/partner on Day 3)"],
+    ["b12-2", "Book your 30-minute 1-on-1 navigation appointment before leaving the course"],
+    ["b12-3", "Check your self-assessment against your records: verified · maybe · not in records"],
+    ["b12-4", "Create any workers' comp or FPPA disability documentation now, while still employed"],
+    ["b12-5", "Decide payout and survivor elections with your spouse, through FPPA"],
+    ["b12-6", "Update beneficiary designations on every account, your will, and powers of attorney"],
+    ["b12-7", "Get paired with a DPRA mentor"]
   ]},
-  { stage: "12 Months Out", items: [
-    ["r1-1", "Choose your pension payout & survivor benefit option"],
-    ["r1-2", "Confirm sick/vacation leave payout rules and timing"],
-    ["r1-3", "Schedule a Pre-Retirement Planning Seminar (Retire tab → Calendar)"],
-    ["r1-4", "Update will, beneficiaries, power of attorney, medical directive"],
-    ["r1-5", "Plan your health, dental and vision coverage start dates — no gaps"],
-    ["r1-6", "Talk with Peer Support or a retiree mentor about the transition"]
+  { id: "b6", label: "Final 6 months", from: -6, to: 0, items: [
+    ["b6-1", "Complete the separation packet with Denver HR"],
+    ["b6-2", "Confirm leave payout amount and timing"],
+    ["b6-3", "Enroll in retiree health inside the deadline. No gap in coverage"],
+    ["b6-4", "Request copies of your personnel and training records"],
+    ["b6-5", "Get your retired ID and LEOSA credential"],
+    ["b6-6", "Close out pending cases; know your post-retirement subpoena obligations"],
+    ["b6-7", "Write your first-90-days structure plan"],
+    ["b6-8", "Fill in a named person to call in each area (My Plan → People to call)"]
   ]},
-  { stage: "Final 90 Days", items: [
-    ["r90-1", "Submit retirement application & separation paperwork to HR"],
-    ["r90-2", "Request retired ID card and LEOSA / HR-218 credentials"],
-    ["r90-3", "Arrange return of equipment; buy back your duty weapon/badge if allowed"],
-    ["r90-4", "Download personal files; update personal email/phone with agency contacts"],
-    ["r90-5", "Plan a retirement send-off — let your squad celebrate you"],
-    ["r90-6", "Schedule a confidential counseling check-in for your first 90 days out"]
+  { id: "a3", label: "First 90 days after", from: 0, to: 3, items: [
+    ["a3-1", "Keep your structure: wake time, movement, purpose, people"],
+    ["a3-2", "Go to the next DPRA social gathering"],
+    ["a3-3", "Call your DPRA mentor"],
+    ["a3-4", "Schedule a confidential counseling check-in"]
   ]},
-  { stage: "First Year Retired", items: [
-    ["ry-1", "Build a weekly routine (wake time, training, purpose, people)"],
-    ["ry-2", "Join the Retired Officers Association & monthly Retiree Breakfast"],
-    ["ry-3", "Complete annual LEOSA firearms qualification"],
-    ["ry-4", "Enroll in Medicare within your window at 65 (avoid lifetime penalties)"],
-    ["ry-5", "Check in with a retiree mentor monthly for the first 6 months"],
-    ["ry-6", "Give back: mentor a soon-to-retire officer"]
+  { id: "a24", label: "Months 3–24 after", from: 3, to: 24, items: [
+    ["a24-1", "Expect the crash after the \"vacation\" feeling fades. It's predictable. Call someone"],
+    ["a24-2", "Complete your annual LEOSA firearms qualification"],
+    ["a24-3", "Build at least one friendship or commitment outside police work"],
+    ["a24-4", "Find service without a badge: mentoring, coaching, training, volunteering"],
+    ["a24-5", "Mark your Medicare window: it opens 3 months before the month you turn 65"],
+    ["a24-6", "Keep coming to gatherings, and bring someone newer"]
   ]}
 ];
 
-/* ---------------- Retirement tips ---------------- */
-window.RETIRE_TIPS = [
-  { t: "💵 Financial Readiness", b: `
-    <ul>
-      <li><strong>Know your number.</strong> Pension + 457(b) + Social Security (if any) vs. realistic monthly expenses. Many retirees underestimate healthcare and taxes.</li>
-      <li><strong>Survivor option is permanent.</strong> Choose your pension payout with your spouse and a fiduciary planner — it usually can't be changed later.</li>
-      <li><strong>Beware "retirement seminars" with free steak dinners.</strong> Prefer fee-only fiduciaries who are legally required to act in your interest.</li>
-      <li><strong>DROP and lump sums</strong> can be powerful — and costly if mishandled. Understand tax consequences before rollovers.</li>
-      <li><strong>Overtime ≠ retirement income.</strong> Budget on base pension, not your last few years of OT-padded pay.</li>
-    </ul>` },
-  { t: "🩺 Health & Insurance", b: `
-    <ul>
-      <li>Get a full physical, cardiac screening and labs <em>before</em> you leave — while you still have active coverage.</li>
-      <li>Confirm retiree health eligibility, premiums, and what happens at 65 when Medicare becomes primary.</li>
-      <li>Shift work and stress leave a mark: prioritize sleep repair, blood pressure, and weight in year one.</li>
-      <li>Keep your behavioral health access: UnitedHealthcare and Kaiser lines on the Support tab still apply under retiree plans.</li>
-    </ul>` },
-  { t: "🧠 Identity & Mental Health", b: `
-    <ul>
-      <li><strong>Expect a "loss" phase.</strong> Losing the badge, radio, team and mission is real grief — even for a planned, happy retirement.</li>
-      <li><strong>Structure protects you.</strong> The first 6–12 months are highest risk for depression, drinking and isolation. Keep a schedule.</li>
-      <li><strong>Find a new mission.</strong> Coaching, volunteering, mentoring, teaching, a business — purpose is the strongest protective factor.</li>
-      <li><strong>Stay connected</strong> to the people who knew you on the job <em>and</em> those who never did.</li>
-      <li><strong>Copline</strong> (1-800-COPLINE) is answered by retired officers who've been exactly where you are.</li>
-    </ul>` },
-  { t: "👨‍👩‍👧 Family & Relationships", b: `
-    <ul>
-      <li>Your spouse has had their own routine for 20+ years. Talk about space, chores and time together <em>before</em> day one.</li>
-      <li>Plan one shared goal (travel, a project, fitness) and one independent goal each.</li>
-      <li>Invite your spouse to pre-retirement seminars — most financial and survivor decisions are joint.</li>
-    </ul>` },
-  { t: "🧭 Second Career", b: `
-    <ul>
-      <li>Transferable skills: investigations, de-escalation, report writing, training, crisis management, leadership.</li>
-      <li>Common paths: corporate security, background investigations, insurance fraud, school resource / safety roles, POST instruction, court/bailiff, consulting.</li>
-      <li>Check pension rules on re-employment with PERA/FPPA-affiliated employers before accepting a job.</li>
-      <li>Translate rank and assignments into civilian language on your résumé (e.g., "Supervised 12-person team, 24/7 operations").</li>
-    </ul>` },
-  { t: "🪪 LEOSA, Credentials & Legal", b: `
-    <ul>
-      <li>LEOSA (HR-218) lets qualified retired officers carry concealed nationwide — with a retired photo ID and <strong>annual</strong> firearms qualification.</li>
-      <li>Keep copies of your separation paperwork showing you retired in good standing.</li>
-      <li>Review state carry laws when traveling; LEOSA does not override restrictions on private property, federal facilities or some state/local government property.</li>
-      <li>Consider removing personal information from public people-search sites.</li>
-    </ul>` },
-  { t: "📅 Your First 90 Days Out", b: `
-    <ol>
-      <li><strong>Week 1–2:</strong> Rest and decompress — but set a wake time and get outside daily.</li>
-      <li><strong>Week 3–4:</strong> Start a training plan (Train tab) and a weekly "purpose" commitment.</li>
-      <li><strong>Month 2:</strong> Attend the Retiree Breakfast; call your retiree mentor.</li>
-      <li><strong>Month 3:</strong> Take stock with your spouse: money, routine, mood. Schedule a confidential counseling check-in.</li>
-    </ol>` }
+window.COURSE_DAYS = [
+  { day: "Day 1", title: "Who you are without the badge", points: ["The hypervigilance rollercoaster", "The \"usta\" problem", "Identity fusion with the job", "What actually happens on the timeline", "Small groups: who are you when nobody needs you?"], spouse: "Optional evening dinner with recent retirees" },
+  { day: "Day 2", title: "The body and the mind keep score", points: ["Decompression physiology: sleep, hypervigilance, alcohol as the off-switch", "Accumulated trauma", "Behavioral health with clinicians who work with cops; peer support present", "Afternoon: start your head-to-toe injury & exposure assessment"] },
+  { day: "Day 3", title: "The household", points: ["The person who is suddenly home", "Roles and territory", "What the spouse has been carrying, and losing", "Financial reality as household stability: the premium gap to Medicare (FPPA / Fidelity, education only)"], spouse: "Spouses and partners attend" },
+  { day: "Day 4", title: "Purpose, structure, and the tribe", points: ["What replaces the mission", "2,000 unstructured hours a year", "The tribe problem", "Service without a badge", "One honest block on second careers (referral)", "Retiree panel: 1-, 5- and 15-year retirees"] },
+  { day: "Day 5", title: "The landing plan and close-out", points: ["Build your plan: timeline, assessment, 90-day structure, people to call", "Administrative close-out: separation packet, leave payout, retiree health, records, LEOSA, subpoenas, beneficiaries", "Leave connected: 1-on-1 booked, DPRA mentor paired, next gathering on your calendar"] }
+];
+
+window.ROLLOUT = [
+  { year: 2027, who: "Entering DROP, or within 2 years of retirement", need: "Landing: damage control, documentation, a soft landing.", length: "5-day course" },
+  { year: 2028, who: "15–20 years of service", need: "Decisions: choices are still open, and it feels real.", length: "2-day course" },
+  { year: 2029, who: "5–10 years of service", need: "Inoculation: build a life outside the badge early.", length: "1-day course" }
+];
+
+window.BODY_AREAS = ["Head, neck & concussions", "Vision & hearing", "Shoulders, arms & hands", "Back & spine", "Hips, knees & legs", "Feet & ankles",
+  "Heart, lungs & blood pressure", "Exposures: chemicals, smoke, fentanyl, biohazards", "Skin & sun", "Sleep & mental health", "Other"];
+
+window.CALL_DOMAINS = [
+  { id: "fppa", label: "Pension (FPPA)", hint: "FPPA member services" },
+  { id: "fidelity", label: "457 plan (Fidelity)", hint: "Workplace consultant" },
+  { id: "hr", label: "Denver HR / benefits", hint: "Benefits, separation" },
+  { id: "wc", label: "Workers' compensation", hint: "Claims / documentation" },
+  { id: "legal", label: "Legal", hint: "Will, POA, estate" },
+  { id: "bh", label: "Behavioral health", hint: "Counselor or clinician" },
+  { id: "mentor", label: "DPRA mentor", hint: "Your paired retiree" },
+  { id: "peer", label: "Peer support", hint: "Someone you trust" },
+  { id: "home", label: "At home", hint: "Spouse / partner / family" }
+];
+
+window.STRUCTURE_FIELDS = [
+  { id: "wake", label: "Wake time (every day)", ph: "e.g. 6:30 AM" },
+  { id: "move", label: "Movement (what and when)", ph: "e.g. Gym M/W/F 8 AM, walk the dog daily" },
+  { id: "purpose", label: "Weekly purpose commitment", ph: "e.g. Coach Tuesday practice, volunteer Thursday" },
+  { id: "people", label: "People: weekly connection", ph: "e.g. Coffee with Mike Fridays, DPRA gathering" },
+  { id: "outside", label: "One thing outside police circles", ph: "e.g. Church group, woodworking class" },
+  { id: "home", label: "At home: agreed roles & space", ph: "e.g. I own dinners M–Th; garage is my space" }
+];
+
+window.RETIRE_LEARN = [
+  { t: "🎢 The hypervigilance rollercoaster", b: `<p>On duty, an officer runs above normal physiological baseline; off duty, the body crashes below it into the chair, detached and flat. After twenty years, that cycle <em>is</em> the nervous system. <strong>Retirement removes the top of the rollercoaster permanently and leaves the bottom.</strong> Knowing this ahead of time is protective. (Framework: Dr. Kevin Gilmartin, <em>Emotional Survival for Law Enforcement</em>.)</p>` },
+  { t: "🗣️ The \"usta\" problem", b: `<p>Gilmartin's term for the person who narrates life in the past tense: "I usta be…" Retirement makes everyone a "usta" overnight, unless something was built alongside the career. Start building now.</p>` },
+  { t: "📉 The timeline: vacation, then the crash", b: `<p>The first months often feel like vacation. The crash commonly comes later, when the novelty is gone and the calendar is empty. <strong>When it arrives, it's a predicted event, not evidence something is wrong with you.</strong> Call your mentor, peer support, or Copline (1-800-267-5463).</p>` },
+  { t: "⏰ 2,000 unstructured hours a year", b: `<p>Roughly two thousand hours arrive at once. Officers who build a routine do well; officers who wait for one do not. Write your 90-day structure plan before separation (My Plan → First 90 days).</p>` },
+  { t: "👥 The tribe problem", b: `<p>Most officers' social world is other officers, and it thins fast after separation. Non-police friendships generally have to be built rather than found, and that's harder at 55 than at 30. The DPRA gatherings exist for exactly this.</p>` },
+  { t: "🏠 The person who is suddenly home", b: `<ul><li>Two decades of a household organized around one person being absent, unpredictable, and emotionally unavailable. Retirement reverses all three at once.</li><li>Your spouse has run the household for twenty years and doesn't necessarily want a new supervisor. Talk about roles and territory.</li><li>Your spouse is losing things too: the schedule, the income structure, the police family.</li></ul>` },
+  { t: "💵 Money as household stability", b: `<ul><li><strong>The big one: the retiree health premium gap.</strong> Separating in your early-to-mid 50s can mean a decade or more before Medicare.</li><li>Pension, DROP and survivor elections: <strong>FPPA</strong>. 457 plan: <strong>Fidelity</strong> workplace consultant.</li><li>The Department educates but never advises. For individual advice, see FPPA, Fidelity, or an independent fiduciary.</li></ul>` },
+  { t: "🩺 Document injuries and exposures now", b: `<p>Do a head-to-toe self-assessment with your spouse: every injury, exposure, and condition, marked <em>verified in records</em>, <em>maybe in records</em>, or <em>not in records</em>. It supports workers' compensation and FPPA disability documentation. <strong>Documentation you don't create while employed can't be created later.</strong> (My Plan → Head-to-toe assessment.)</p>` },
+  { t: "🤝 Service without a badge", b: `<p>Many retirees who do well find something that still looks like service: training, mentoring, coaching, volunteering, faith communities, veteran and first-responder organizations. Second careers are a referral, not the plan. Ask at your 1-on-1 navigation appointment.</p>` },
+  { t: "📋 Administrative close-out", b: `<ul><li>Separation packet and leave payout (Denver HR)</li><li>Retiree health enrollment deadlines</li><li>Personnel and training records</li><li>LEOSA credential and the annual firearms qualification</li><li>Pending cases and post-retirement subpoena obligations</li><li>Beneficiary designations across every account</li></ul>` },
+  { t: "❤️ Why the two years after matter", b: `<p>The period after separation is a real risk period, and it's the part most programs miss. That's why the gatherings continue for years after the badge comes off. Peer support, our counseling partners, Copline and 988 all serve retirees.</p>` }
 ];
 
 /* ---------------- Nutrition templates ----------------
